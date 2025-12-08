@@ -1,5 +1,7 @@
 # Technical Interviews
 
+Slides: [tech-interviews-slides.pdf](pdfs/tech-interviews-slides.pdf)
+
 ## Goals
 - Your interviewer's goal is to **assess** you and **gather data** about you on *core competencies*:
   - communication
