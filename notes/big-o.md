@@ -1,5 +1,7 @@
 # Performance Analysis ("Big O")
 
+Slides: [big-o-slides.pdf](pdfs/big-o-slides.pdf)
+
 ## Introduction
 
 - Pay attention to the cost of your program
@@ -130,10 +132,10 @@ Here are the most common order-of-growth classifications:
 
 A supercomputer can execute ~$10^{18}$ instructions per second (exaflop)
 
-| Algorithm                | O(n)                                                         | n      | Supercomputer Run Time                                       |
-| ------------------------ | ------------------------------------------------------------ | ------ | ------------------------------------------------------------ |
-| Insertion sort           | $n^2$ (polynomial)                                           | $10^9$ | ~1 second                                                    |
-| Subsets of n things      | $2^n$ (exponential)                                          | 100    | > 10,000 years                                               |
+| Algorithm                | O(n)                                                             | n      | Supercomputer Run Time                                           |
+| ------------------------ | ---------------------------------------------------------------- | ------ | ---------------------------------------------------------------- |
+| Insertion sort           | $n^2$ (polynomial)                                               | $10^9$ | ~1 second                                                        |
+| Subsets of n things      | $2^n$ (exponential)                                              | 100    | > 10,000 years                                                   |
 | Permutations of n things | $n! \sim \sqrt{2\pi n} \left(\frac{n}{e}\right)^n$ (exponential) | 52     | > $10^{42}$ years > age of the universe ($14 \times 10^9$ years) |
 
 **Bottom line:** Exponential = effectively impossible for modest inputs
