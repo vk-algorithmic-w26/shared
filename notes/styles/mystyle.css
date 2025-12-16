@@ -1,0 +1,28 @@
+body {
+    width: 95%;
+    /* full width */
+}
+
+/* Center section headings */
+h2 {
+    text-align: center;
+}
+
+/* Column layout */
+.columns {
+    display: flex;
+    gap: 2rem;
+    margin: 1rem;
+}
+
+/* To separate out each "slide" */
+hr {
+    padding-top: 10rem;
+    background-color: #fafafa;
+    border: none;
+}
+
+figcaption {
+    font-size: 0.4rem;
+    margin-bottom: 1rem;
+}

@@ -1,65 +1,119 @@
 # Technical Interviews
 
-Slides: [tech-interviews-slides.pdf](pdfs/tech-interviews-slides.pdf)
+- [Technical Interviews](#technical-interviews)
+  - [The Goals](#the-goals)
+  - [The Process](#the-process)
+  - [The Interview Structure](#the-interview-structure)
+  - [The Hiring Decision](#the-hiring-decision)
 
-## Goals
-- Your interviewer's goal is to **assess** you and **gather data** about you on *core competencies*:
-  - communication
-  - problem-solving
-  - data structures & algorithms
-  - coding
-- Your goal is to **demonstrate** your skills as best you can in the allotted interview time
-- To achieve your goal (and to allow the interviewer to achieve their goal)
-  - *Think aloud*
-    - share your thought process
-    - have a conversation
-    - act like a coworker
-  - *Manage time*
-    - demonstrate your skills in the core competencies
-    - Try to move on to the next stage if you hit a plateau
-  - *Progress not perfection*
-    - offer reasonable solutions
-    - make progress towards optimal solutions
-  - *The interviewer is not always right*
-    - Express opinions
-    - Ask questions
-    - Push back (politely)
-  - *The full picture* 
-    - One interview is usually not make or break 
-    - Focus on the full picture across all interviews
-    - Don't let one bad interview rattle you
-- The company's goal is to hire the best candidates they can
-  - The hiring decision is usually made in a separate debrief meeting
-    - In some companies (e.g. Amazon) the debrief is among the interviewers
-    - In other companies (e.g. Google) the debrief is in a hiring committee
-  - The debrief considers the full picture
-    - your performance across all interviews, your background, your credentials, etc.
-  - Companies usually err on the side of false negatives i.e. it's better to let a good candidate go than to hire a bad candidate
-    - So, if at first you don't succeed, try gain!
+---
+
+## The Goals
+
+<div class='columns'>
+  <div>
+
+**The Company's Goal:**
+
+> to hire the best candidate they can
+
+- Based on
+  1. Your experience and qualifications
+  2. The data gathered across the interviewers
+  3. The recommendations across the interviewers
+
+- Prefer to err on the side of *false negatives* (i.e. letting a good candidate go) than false positives (i.e. hire a bad candidate)
+  - So, if at first you don't succeed, try gain!
+
+  </div>
+  <div>
+
+**Each Interviewer's Goal:**
+
+> to **assess** you and **gather data** about you on *core competencies*:
+  1. *communication*
+  2. *problem-solving*
+  3. *data structures & algorithms*
+  4. *coding*
+  5. (design, testing, ...)
+
+  </div>
+  <div>
+
+**Your Goal (the interviewee):**
+
+> to **demonstrate** your skills as best as you can in the allotted interview slots
+
+1. *Think aloud*
+   - share your thought process, have a conversation, act like a coworker
+1. *Manage time*
+    - cover the core competencies
+    - try to move on if you hit a plateau
+2. *Progress not perfection*
+    - offer reasonable solutions while progressing towards optimal solutions
+1. *The interviewer is not always right*
+    - Express reasoned opinions, ask questions, push back when needed (politely)
+1. *The full picture* 
+    - One interview is usually not make or break, so focus on the full picture across all interviews and don't let one bad interview rattle you
+
+  </div>
+</div>
+
+---
 
 ## The Process
 
 The exact interview process varies by company. But here are some typical processes:
-- Phone screen with a recruiter
-  - They're validating background and interest
-- Phone screen with an engineer
-  - They're validating whether it's worthwhile to spend more engineers' time on a full interview loop
-  - Be prepared for a technical interview involving the core competencies
-- Full interview loop (in person or online)
-  - 4 - 6 interviews (you need stamina and water/coffee/snacks)
-  - Sometimes each interviewer has a focus area and sometimes all interviews are assessing the same skills
-  - Typical structure
-    - 5m: interviewer introduces themselves (what they work on, how long they've been at the company, etc.)
-    - 5m: interviewer asks you to talk about some specific item from your resume/background
-      - beware of not spending too much time on this (remember time management)
-    - For the bulk of the interview the interviewer will pose a question and you have to work through it in the following stages 
-      - Ensure that you understand the question. Ask for clarifications. Repeat the question in your own words and ask for confirmation.
-      - Think aloud as you solve the problem
-        - It's ok to start with an inefficient brute-force solution and then refine it
-      - Determine appropriate data structures and algorithms that can help
-        - It's ok to try a few before you hit upon a reasonable one
-      - Once you've described a reasonable solution, proceed to coding it up (usually in a language of your choice)
-        - "whiteboard" coding i.e. not using an IDE nor a compiler
-        - syntax doesn't have to be 100%, but do demonstrate knowledge of a language
-    - 5m: interviewer asks you if you have any questions
-      - Always ask at least one question to show interest and that you've done your research
+
+1. **Phone screen with a recruiter**
+   - They're validating background and assessing fit
+2. **Phone screen with an engineer**
+   - They're assessing whether it's worthwhile to spend more of the company's resources on a full interview loop
+   - Be prepared for a technical interview involving the core competencies
+3. **Full interview loop** (in person or online)
+   - 3 - 6 interviews with engineers (and occasionally a manager)
+   - You need stamina and water/coffee/snacks)
+   - Optional focus area for each interview e.g. data structures & algos
+
+---
+
+## The Interview Structure
+
+| Duration | Topic                                                         |
+| -------- | ------------------------------------------------------------- |
+| ~5m      | Introductions<br>(break the ice)                              |
+| ~5m      | Discuss specific resume item<br>(demo comms, manage time)     |
+| ~30m     | Solve a technical problem<br>(demo core competencies)         |
+| ~5m      | Questions for the interviewer<br>(show interest and research) |
+
+---
+
+**The "solve a technical problem" section**
+
+- The most important part of the interview
+- Interviewer poses a question and you work through it in stages (guided by the interviewer)
+  1. Comprehend and clarify the question
+  2. Offer solution ideas with appropriate data structures & algorithms
+     - Progress towards an efficient solution
+  3. Choose a solution and sketch out enough details to make coding it feasible
+  4. Code up the solution (or part of it) 
+     - Usually language of your choice (pick one and stick with it!)
+     - Whiteboard coding i.e. no IDE, no compiler
+     - Syntax doesn't have to be 100%, but do demonstrate knowledge and facility
+
+---
+
+## The Hiring Decision
+
+- The hiring decision is usually made in a separate **debrief** meeting
+- Who's in the debrief?
+  - Sometimes the interviewers (e.g. Amazon)
+  - Sometimes a dedicated hiring committee (e.g. Google)
+- The debrief considers the full picture
+  - Your experience and qualifications
+  - The data gathered across all interviews
+  - The recommendations across all interview
+- Companies usually err on the side of false negatives (i.e. letting a good candidate go) as opposed to false positives (i.e. hiring a bad candidate)
+   - So, if at first you don't succeed, try gain!
+
+---
