@@ -332,10 +332,29 @@ T(n) = 2^{\lg n} T(1) + 2^{\lg n} - 1 = n + n - 1 = 2n - 1 = \boxed{O(n)}
 
 ---
 
----
-
 ## Amortized Cost
 
-TODO
+> The average cost per operation over a sequence of operations, even when individual operations have different costs
+
+Illustration: dynamic array
+- Start with capacity 1
+- When full, double the capacity and copy
+
+Sequence of insertions:
+
+| Operation | Size | Capacity | Cost | Why?                    |
+| --------- | ---- | -------- | ---- | ----------------------- |
+| 1         | 1    | 1        | 1    | insert into empty array |
+| 2         | 2    | 2        | 2    | double                  |
+| 3         | 3    | 4        | 3    | double                  |
+| 4         | 4    | 4        | 1    | space available         |
+| 5         | 5    | 8        | 5    | double                  |
+| 6         | 6    | 8        | 1    | space available         |
+| 7         | 7    | 8        | 1    | space available         |
+| 8         | 8    | 8        | 1    | space available         |
+
+- Worst-case cost of one insertion = O(n)
+- Total cost of 8 insertions = 15
+- Amortized cost over 8 insertions = $\frac{15}{8} = O(1)$
 
 ---
