@@ -1,6 +1,6 @@
-# Performance Analysis ("Big O")
+# [CSD436:](./index.md) Performance Analysis ("Big O")
 
-- [Performance Analysis ("Big O")](#performance-analysis-big-o)
+- [CSD436: Performance Analysis ("Big O")](#csd436-performance-analysis-big-o)
   - [Case Study](#case-study)
   - [Example: Factorial](#example-factorial)
   - [Order-of-growth Classifications](#order-of-growth-classifications)

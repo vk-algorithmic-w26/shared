@@ -1,6 +1,6 @@
-# Technical Interviews
+# [CSD436:](./index.md) Technical Interviews
 
-- [Technical Interviews](#technical-interviews)
+- [CSD436: Technical Interviews](#csd436-technical-interviews)
   - [The Goals](#the-goals)
   - [The Process](#the-process)
   - [The Interview Structure](#the-interview-structure)
