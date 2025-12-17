@@ -1,59 +1,96 @@
 # Performance Analysis ("Big O")
 
-Slides: [big-o-slides.pdf](pdfs/big-o-slides.pdf)
+- [Performance Analysis ("Big O")](#performance-analysis-big-o)
+  - [Case Study](#case-study)
+  - [Example: Factorial](#example-factorial)
+  - [Order-of-growth Classifications](#order-of-growth-classifications)
+  - [Polynomial vs Exponential](#polynomial-vs-exponential)
+  - [N lg N](#n-lg-n)
+  - [Best/Worst/Average Case](#bestworstaverage-case)
+  - [Exercises](#exercises)
 
-## Introduction
 
-- Pay attention to the cost of your program
-  - *time*: how long does it take to run
-  - *memory*: how much memory does it use
-- A program that is much slower than required or requires more memory than available is useless
-- How can you know the cost of a program?
-  - a posteriori: run the program and measure the cost
-  - a priori: analyze the program to determine the cost (without running the program)
-- So which strategy should you use? Both!
-  - Before coding, analyze the cost of the algorithms to determine if they meet the performance requirements
-  - After coding, measure the cost of the program to verify that it meets the requirements
-- How can you analyze the cost of a program without running it?
-  - That's what this section is about!
+## Case Study
 
-## Runtime Analysis
+Q. Sort a list of integers between 0 (inclusive) and 1000 (exclusive).
 
-- Donald Knuth: Turing award winner and the father of algorithms analysis
-- Total run time is based on two factors
-  
-  1. The cost of executing each statement
+  `[..., 42, 6, 901, ...] => [..., 6, ..., 42, ..., 901, ...]`
 
-       - property of the system (language and hardware)
-  
-  2. The frequency of executing each statement
+Possible solutions:
 
-        - property of the algorithm (independent of language and hardware)
-  
-- Total run time = $\sum c_i f_i$ where $c_i, f_i$ are the cost and frequency respectively of statement $i$
-  - But that is a tedious calculation!
+1. Use a *permutator* i.e. for each permutation of the list, if it's sorted then return it, otherwise continue
+2. Use a *compare-and-swap* algorithm like insertion sort
+3. Use a *divide-and-conquer* algorithm like quicksort or mergesort
+4. Use a *counting array* i.e. for each integer $i$ increment the count at index $i$
 
-- A simpler, yet powerful, approach is to use a model of running time called **order of growth**
-  - Most programs have a *problem size* that characterizes the difficulty of the computational task
-    - e.g. a program that computes $n!$ has a problem size of $n$
-  - As the problem size increases, the runtime increases
-    - e.g. if you double $n$ it takes twice as long to compute the factorial
-  - The order of growth of the runtime is a *function of the problem size* and denotes *how the runtime increase when the problem size increases* (with a few caveats)
-  - It is expressed using the **"Big O" notation** $O(f(n))$
-      - $n$ is the problem size
-      - $f(n)$ is a function of $n$ 
-  - There are a few caveats on $f(n)$ that simplify the analysis
+Which of the above solutions are reasonable? Which are optimal? Which one will you choose and why?
+
+---
+
+**Measure Runtimes**
+
+- Implement each solution in a program like [Sorter.java](/code/java/Sorter.java)
+- Measure runtimes for different list sizes
+
+|          N | Permutator |    CAS |    DAQ | Counting |
+| ---------: | ---------: | -----: | -----: | -------: |
+|         10 |        1 s |      0 |      0 |        0 |
+|        100 |          - |      0 |      0 |        0 |
+|      1,000 |          - |   7 ms |      0 |        0 |
+|     10,000 |          - | 148 ms |   2 ms |     1 ms |
+|    100,000 |          - |  9.4 s |  14 ms |     3 ms |
+|  1,000,000 |          - |      - | 106 ms |     9 ms |
+| 10,000,000 |          - |      - | 786 ms |    54 ms |
+
+
+So looks like **counting sort** is the winner.
+
+And **permutation sort** is useless (it can't even sort a 100 items)
+
+---
+
+**Analyze Algorithms**
+
+- But we want to know which solution to build before we build it!
+- Calculate the runtime of each algorithm? Not feasible
+- But can calculate the *order of growth* of the runtime as a *function of the problem size*
+- It denotes *how the runtime increase when the problem size increases* (with a few caveats)
+- It is expressed using the **"Big O" notation** $O(f(n))$
+  - $n$ is the problem size
+  - $f(n)$ is a function of $n$ 
+- There are a few caveats on $f(n)$ that simplify the analysis
     
-      1. Only keep the leading term (highest power) in $n$ 
-         - e.g. $n^2 + 2n+ 3 \rightarrow n^2$
-      2. Set the coefficient of the leading term to 1 (regardless of what the actual coefficient is)
-         - e.g. $6n^2 \rightarrow n^2$
-  - The above caveats mean that although $f(n)$ doesn't specify the precise runtime of a program, it does specify the **ratio of runtimes** for two different **large problem sizes** (thereby justifying the name order-of-growth)
-    - $\text{runtime}(n_2) / \text{runtime}(n_1) = f(n_2) / f(n_1)$ for large $n_1$ and $n_2$
+  1. Only keep the leading term (highest power) in $n$ 
+     - e.g. $n^2 + 2n+ 3 \rightarrow n^2$
+  2. Set the coefficient of the leading term to 1 (regardless of what the actual coefficient is)
+     - e.g. $6n^2 \rightarrow n^2$
+
+- The above caveats mean that although $f(n)$ doesn't specify the precise runtime of a program, it does specify the **ratio of runtimes** for two different **large problem sizes** (thereby justifying the name order-of-growth)
+    - $\frac{\text{runtime}(n_2)}{\text{runtime}(n_1)} = \frac{f(n_2)}{f(n_1)}$ for large $n_1$ and $n_2$
   - What about small problem sizes?
     - That's already fast, so no need to worry about it
 
-### Example: Factorial
+---
+
+**Order Of Growth**
+
+Also estimate actual runtime on a computer that can execute $10^{9}$ instructions per second i.e. 1 nanosecond per instruction
+
+| Solution           | Runtime order-of-growth | Estimated computer runtime<br>for $n=10^6$ |
+| ------------------ | ----------------------- | ------------------------------------------ |
+| permutator         | $O(n \times n!)$        | $10^{5,565,696}$ years                     |
+| compare-and-swap   | $O(n^2)$                | 17 minutes                                 |
+| divide-and-conquer | $O(n \lg n)$            | 20 ms                                      |
+| counting-array     | $O(n)$                  | 1 ms                                       |
+
+
+(Age of universe is ~ $1.4 \times 10^{10}$ years)
+
+So, we could have known up front that counting sort is the best solution and permutation sort is worthless!
+
+---
+
+## Example: Factorial
 
 ```java
 public static long factorial(long n) {
@@ -71,32 +108,15 @@ Somewhat precise runtime:
 Keeping only the leading term with coefficient 1, the runtime becomes:
 - $O(n)$
 
-Results from running the program:
-```java
-public static void main(String[] args) {
-    final int numRuns = 100_000;
-    double previousSeconds = -1;
-    System.out.println("| n | seconds | doubling-ratio |");
-    System.out.println("| --- | --- | --- |");
-    for (long n = 100; n < 100_000; n *= 2) {
-        Stopwatch stopwatch = new Stopwatch();
-        for (int i = 0; i < numRuns; i++) {
-            factorial(n);
-        }
-        double elapsedSeconds = stopwatch.getElapsedSeconds();
-        if (previousSeconds > 0) {
-            double ratio = elapsedSeconds / previousSeconds;
-            System.out.println("| " + n + " | " +
-                    String.format("%.2f", elapsedSeconds) +
-                    " | " + String.format("%.2f", ratio) + " |\n");
-        } else {
-            System.out.println("| " + n + " | " +
-                    String.format("%.2f", elapsedSeconds) + " | |\n");
-        }
-        previousSeconds = elapsedSeconds;
-    }
-}
-```
+What does this mean?
+- When $n$ doubles, the runtime is expected to double as well (at least for large values of n)
+
+---
+
+**Verify Growth**
+
+Results from measurements:
+
 
 | n     | seconds | measured-ratio | O-ratio |
 | ----- | ------- | -------------- | ------- |
@@ -109,7 +129,8 @@ public static void main(String[] args) {
 | 6400  | 0.44    | 1.96           | 2.0     |
 | 12800 | 0.87    | 2.00           | 2.0     |
 | 25600 | 1.75    | 2.00           | 2.0     |
-| 51200 | 3.50    | 2.01           | 2.0     |
+
+---
 
 ## Order-of-growth Classifications
 
@@ -124,9 +145,13 @@ Here are the most common order-of-growth classifications:
 | $O(n^3)$      | cubic        | 8              | all triples that sum to 0 | three nested loops                        |
 | $O(2^n)$      | exponential  | $2^n$          | all subsets of n elements | impractical for large problems!           |
 
+---
+
 ![alt text](images/runtime_complexity_zoomed.png)
 
 ![alt text](images/runtime_complexity_true_exponential.png)
+
+---
 
 ## Polynomial vs Exponential
 
@@ -138,7 +163,9 @@ A supercomputer can execute ~$10^{18}$ instructions per second (exaflop)
 | Subsets of n things      | $2^n$ (exponential)                                              | 100    | > 10,000 years                                                   |
 | Permutations of n things | $n! \sim \sqrt{2\pi n} \left(\frac{n}{e}\right)^n$ (exponential) | 52     | > $10^{42}$ years > age of the universe ($14 \times 10^9$ years) |
 
-**Bottom line:** Exponential = effectively impossible for modest inputs
+**Bottom line:** Exponential = effectively impossible even for modest inputs
+
+---
 
 ## N lg N
 
@@ -156,7 +183,9 @@ Consider $f_1(n) = n, f_2(n) = n \lg n, f_3(n) = n^2$
 \frac{f_3(2n)}{f_3(n)} = \frac{(2n)^2}{n^2} = 4
 ```
 
-Conclusion: $n \lg n$ is close to linear for large n!
+Conclusion: $n \lg n$ is close to linear for large n
+
+---
 
 ## Best/Worst/Average Case
 
@@ -173,10 +202,6 @@ Conclusion: $n \lg n$ is close to linear for large n!
 **Worst case:** Slowest possible runtime
 
 - Example: Linear search finds element last → O(n)
-
-**For complexity theory:** Focus on **worst case**
-
-- Provides guarantees and simplifies analysis
 
 ## Exercises
 
@@ -207,6 +232,8 @@ Conclusion: $n \lg n$ is close to linear for large n!
 
     </details>
 
+---
+
 2. What is the big-O runtime of the following method?
 
     ```java
@@ -229,6 +256,8 @@ Conclusion: $n \lg n$ is close to linear for large n!
       - number of times the ```if``` statement runs:
         - $(n-1) + (n-2) + (n-3) + ... 1 = \frac{n(n-1)}{2} \rightarrow n^2$
     </details>
+
+---
 
 3. What is the big-O runtime of the following method?
 
@@ -258,3 +287,5 @@ Conclusion: $n \lg n$ is close to linear for large n!
         - $=\sum_{i=1}^{n-2} \left[ \frac{n(n-1)}{2} + i(\frac{1}{2} - n) + \frac{1}{2} i^2\right]$
         - $\rightarrow n^3$
     </details>
+
+---
