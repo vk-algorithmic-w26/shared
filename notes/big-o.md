@@ -7,7 +7,8 @@
   - [Polynomial vs Exponential](#polynomial-vs-exponential)
   - [N lg N](#n-lg-n)
   - [Best/Worst/Average Case](#bestworstaverage-case)
-  - [Exercises](#exercises)
+  - [Recurrence Calculations](#recurrence-calculations)
+  - [Amortized Cost](#amortized-cost)
 
 
 ## Case Study
@@ -90,6 +91,14 @@ So, we could have known up front that counting sort is the best solution and per
 
 ---
 
+**Activity: Coefficient Confusion**
+
+A student claims: "Algorithm X takes 100n² operations and Algorithm Y takes n³ operations. For n=50, Algorithm X does 250,000 operations but Algorithm Y only does 125,000 operations. Therefore Algorithm X has worse Big O complexity."
+
+Is the student correct? Why or why not?
+
+---
+
 ## Example: Factorial
 
 ```java
@@ -129,6 +138,21 @@ Results from measurements:
 | 6400  | 0.44    | 1.96           | 2.0     |
 | 12800 | 0.87    | 2.00           | 2.0     |
 | 25600 | 1.75    | 2.00           | 2.0     |
+
+---
+
+**Activity: Algorithm Race Prediction**
+
+Problem: find the maximum value in an unsorted array of n integers
+
+Possible solutions:
+1. *Iterate* over the values, updating the max-value seen so far along the way
+2. *Sort* the values and then return the last value
+3. *Recursively* find the max in the left half and the right half and return the max of the two
+
+What's the Big O runtime of each solution?
+
+Which one will you choose in an interview?
 
 ---
 
@@ -203,89 +227,61 @@ Conclusion: $n \lg n$ is close to linear for large n
 
 - Example: Linear search finds element last → O(n)
 
-## Exercises
+---
 
-1. What is the big-O runtime of the following method?
+**Activity: Nested Loop Race**
 
-    ```java
-    public static boolean contains(int[] a, int target) {
-        if (a.length < 1) {
-            return false;
-        }
-        for (int i = 0; i < a.length; i++) {
-            if (a[i] == target) {
-                return true;
-            }
-        }
-        return false;
+<div class='columns'>
+  <div>
+
+```java
+// Snippet A
+for (int i = 0; i < n; i++) {
+    for (int j = 0; j < n; j++) {
+        sum += i * j;
     }
-    ```
+}
+```
 
-    <details>
+  </div>
+  <div>
+   
+```java
+// Snippet B
+for (int i = 0; i < n; i++) {
+    for (int j = i; j < n; j++) {
+        sum += i * j;
+    }
+}
+```
 
-    <summary>Answer</summary>
+  </div>
+  <div>
+   
+```java
+// Snippet C
+for (int i = 0; i < n; i++) {
+    for (int j = 0; j < i; j++) {
+        sum += i * j;
+    }
+}
+```
 
-    - $O(n)$ where $n$ is the array length
-      - Best case: $1$
-      - Worst case: $n$
-      - **Average case**: $n/2 \rightarrow n$
+  </div>
+</div>
 
-    </details>
+What's the Big O runtime of each snippet?
 
 ---
 
-2. What is the big-O runtime of the following method?
+## Recurrence Calculations
 
-    ```java
-    public static void printPairsThatSumToZero(int[] a) {
-        for (int i = 0; i < a.length; i++) {
-            for (int j = i + 1; j < a.length; j++) {
-                if ((a[i] + a[j]) == 0) {
-                    System.out.println(a[i] + " + " + a[j] + " = 0");
-                }
-            }
-        }
-    }
-    ```
-
-    <details>
-
-    <summary>Answer</summary>
-
-    - $O(n^2)$ where $n$ is the array length
-      - number of times the ```if``` statement runs:
-        - $(n-1) + (n-2) + (n-3) + ... 1 = \frac{n(n-1)}{2} \rightarrow n^2$
-    </details>
+TODO
 
 ---
 
-3. What is the big-O runtime of the following method?
+## Amortized Cost
 
-    ```java
-    public static void printTriplesThatSumToZero(int[] a) {
-        for (int i = 0; i < a.length; i++) {
-            for (int j = i + 1; j < a.length; j++) {
-                int sum = a[i] + a[j];
-                for (int k = j + 1; k < a.length; k++) {
-                   if ((sum + a[k]) == 0) {
-                    System.out.println(a[i] + " + " + a[j] + " + " + a[k] + " = 0");
-                }
-            }
-        }
-    }
-    ```
-
-    <details>
-
-    <summary>Answer</summary>
-
-    - $O(n^3)$ where $n$ is the array length
-      - number of times the ```if``` statement runs:
-        - $\sum_{i=1}^{n-2} \sum_{j=i+1}^{n-1} \sum_{k=j+1}^{n} 1$ 
-        - $= \sum_{i=1}^{n-2} \sum_{j=i+1}^{n-1} (n - j)$
-        - $= \sum_{i=1}^{n-2} \left[ n(n - 1 - i) - \frac{n(n-1)}{2} + \frac{i(i + 1)}{2}\right]$
-        - $=\sum_{i=1}^{n-2} \left[ \frac{n(n-1)}{2} + i(\frac{1}{2} - n) + \frac{1}{2} i^2\right]$
-        - $\rightarrow n^3$
-    </details>
+TODO
 
 ---
