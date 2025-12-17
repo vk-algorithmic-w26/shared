@@ -171,9 +171,7 @@ Here are the most common order-of-growth classifications:
 
 ---
 
-![alt text](images/runtime_complexity_zoomed.png)
-
-![alt text](images/runtime_complexity_true_exponential.png)
+![](images/algorithmic_runtimes_loglog_final.png)
 
 ---
 
@@ -276,7 +274,63 @@ What's the Big O runtime of each snippet?
 
 ## Recurrence Calculations
 
-TODO
+Example: $T(n) = \boxed{2 \times T(n/2) + n}$
+
+Unroll the recurrence:
+
+```math
+\begin{align*}
+  T(n) &= 2 T(n/2) + n \\
+       &= 4T(n/4) + n + n \\
+       &= 8T(n/8) + n + n + n \\
+       &= 2^k T(n/2^k) + kn
+\end{align*}
+```
+
+Calculate k:
+
+```math
+\frac{n}{2^k} = 1
+\implies k = \lg n             
+```
+
+So,
+
+```math
+T(n) = 2^{\lg n} T(1) + n \lg n = 2 + n \lg n = \boxed{O(n \lg n)}
+```
+
+---
+
+**Another One**
+
+Example: $T(n) = \boxed{2 \times T(n/2) + 1}$
+
+Unroll the recurrence:
+
+```math
+\begin{align*}
+  T(n) &= 2 T(n/2) + 1 \\
+       &= 4T(n/4) + 2 + 1 \\
+       &= 8T(n/8) + 4 + 2 + 1 \\
+       &= 2^k T(n/2^k) + 2^k - 1
+\end{align*}
+```
+
+Calculate k:
+
+```math
+\frac{n}{2^k} = 1
+\implies k = \lg n             
+```
+
+So,
+
+```math
+T(n) = 2^{\lg n} T(1) + 2^{\lg n} - 1 = n + n - 1 = 2n - 1 = \boxed{O(n)}
+```
+
+---
 
 ---
 
