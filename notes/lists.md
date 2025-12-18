@@ -260,7 +260,34 @@ Memory Address    byte[]           int[]            Rectangle[]
 
 ## Sequential > Iterator
 
-XXX
+- Iterator pattern
+  - To iterate over sequential-access lists
+  - But can also use for any collection if sequential access is all that's needed
+- Iterator pattern in Java
+
+    - Usage: 
+    
+        ```java
+        List<Integer> l = ....;
+        Iterator<Integer> it = l.iterator();
+        while (it.hasNext()) {
+            Integer k = it.next();
+            ...
+        }
+        ```
+
+    - Interface
+
+        ```java
+        public interface Iterable<E> {
+            ...
+
+            Iterator<T> iterator();
+
+            ...
+        }
+
+    - Can also use Java's foreach loops on Iterables
 
 ---
 
