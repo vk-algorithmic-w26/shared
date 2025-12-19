@@ -53,7 +53,7 @@ And **permutation sort** is useless (it can't even sort a 100 items)
 **Analyze Algorithms**
 
 - But we want to know which solution to build before we build it!
-- Calculate the runtime of each algorithm? Not feasible
+- Calculate the runtime of each algorithm? Hard!
 - But can calculate the *order of growth* of the runtime as a *function of the problem size*
 - It denotes *how the runtime increase when the problem size increases* (with a few caveats)
 - It is expressed using the **"Big O" notation** $O(f(n))$
@@ -91,11 +91,7 @@ So, we could have known up front that counting sort is the best solution and per
 
 ---
 
-**Activity: Coefficient Confusion**
-
-A student claims: "Algorithm X takes 100n² operations and Algorithm Y takes n³ operations. For n=50, Algorithm X does 250,000 operations but Algorithm Y only does 125,000 operations. Therefore Algorithm X has worse Big O complexity."
-
-Is the student correct? Why or why not?
+![alt text](<images/Screenshot 2025-12-19 at 1.41.17 PM.png>)
 
 ---
 
@@ -141,18 +137,31 @@ Results from measurements:
 
 ---
 
-**Activity: Algorithm Race Prediction**
+**Recursive Factorial**
 
-Problem: find the maximum value in an unsorted array of n integers
+```java
+public static long factorial(long n) {
+    if (n == 0 || n == 1) {
+      return 1;
+    }
+    return n * factorial(n - 1);
+}
+```
 
-Possible solutions:
-1. *Iterate* over the values, updating the max-value seen so far along the way
-2. *Sort* the values and then return the last value
-3. *Recursively* find the max in the left half and the right half and return the max of the two
+```math
+\begin{align*}
+T(n) &= T(n - 1) + 1 \\
+     &= T(n - 2) + 1 + 1 \text { (unroll) } \\
+     &= 1 + ... + 1 + 1 \text{ (n times) } \\
+     &= n
+\end{align*}
+```
 
-What's the Big O runtime of each solution?
+Same runtime growth as for the iterative solution.
 
-Which one will you choose in an interview?
+---
+
+![alt text](<images/Screenshot 2025-12-19 at 1.47.51 PM.png>)
 
 ---
 
@@ -227,54 +236,15 @@ Conclusion: $n \lg n$ is close to linear for large n
 
 ---
 
-**Activity: Nested Loop Race**
-
-<div class='columns'>
-  <div>
-
-```java
-// Snippet A
-for (int i = 0; i < n; i++) {
-    for (int j = 0; j < n; j++) {
-        sum += i * j;
-    }
-}
-```
-
-  </div>
-  <div>
-   
-```java
-// Snippet B
-for (int i = 0; i < n; i++) {
-    for (int j = i; j < n; j++) {
-        sum += i * j;
-    }
-}
-```
-
-  </div>
-  <div>
-   
-```java
-// Snippet C
-for (int i = 0; i < n; i++) {
-    for (int j = 0; j < i; j++) {
-        sum += i * j;
-    }
-}
-```
-
-  </div>
-</div>
-
-What's the Big O runtime of each snippet?
+![alt text](<images/Screenshot 2025-12-19 at 1.54.21 PM.png>)
 
 ---
 
 ## Recurrence Calculations
 
-Example: $T(n) = \boxed{2 \times T(n/2) + n}$
+e.g. divide-and-conquer sort: 
+
+$T(n) = \boxed{2 \times T(n/2) + n}$
 
 Unroll the recurrence:
 
@@ -283,28 +253,30 @@ Unroll the recurrence:
   T(n) &= 2 T(n/2) + n \\
        &= 4T(n/4) + n + n \\
        &= 8T(n/8) + n + n + n \\
-       &= 2^k T(n/2^k) + kn
+       &= 2^k T(n/2^k) + kn \text{ (k is an integer between 1 and lg n)}
 \end{align*}
 ```
 
-Calculate k:
+Why $\lg n$?
 
 ```math
-\frac{n}{2^k} = 1
-\implies k = \lg n             
+k = \lg n \implies \frac{n}{2^k} = \frac{n}{2^{\lg n}} = \frac{n}{n} = 1 \\
+\text{The problem can't be reduced any further}
 ```
 
 So,
 
 ```math
-T(n) = 2^{\lg n} T(1) + n \lg n = 2 + n \lg n = \boxed{O(n \lg n)}
+T(n) = 2^{\lg n} T(1) + n \lg n = n + n \lg n = \boxed{O(n \lg n)}
 ```
 
 ---
 
 **Another One**
 
-Example: $T(n) = \boxed{2 \times T(n/2) + 1}$
+e.g. recursively finding max
+
+$T(n) = \boxed{2 \times T(n/2) + 1}$
 
 Unroll the recurrence:
 
@@ -317,18 +289,15 @@ Unroll the recurrence:
 \end{align*}
 ```
 
-Calculate k:
-
-```math
-\frac{n}{2^k} = 1
-\implies k = \lg n             
-```
-
-So,
+For $k = \lg n$,
 
 ```math
 T(n) = 2^{\lg n} T(1) + 2^{\lg n} - 1 = n + n - 1 = 2n - 1 = \boxed{O(n)}
 ```
+
+---
+
+![alt text](<images/Screenshot 2025-12-19 at 3.04.10 PM.png>)
 
 ---
 
@@ -356,5 +325,9 @@ Sequence of insertions:
 - Worst-case cost of one insertion = O(n)
 - Total cost of 8 insertions = 15
 - Amortized cost over 8 insertions = $\frac{15}{8} = O(1)$
+
+---
+
+![alt text](<images/Screenshot 2025-12-19 at 3.05.22 PM.png>)
 
 ---
