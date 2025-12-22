@@ -156,7 +156,7 @@ Memory Address    byte[]           int[]            Rectangle[]
 
 ![](images/array-circular.excalidraw.svg)
 
-- `back = (front + size) % length`
+- `back = (front + size - 1) % length`
 - Can be fixed-length or dynamic length (based on use case)
 
 <div class='columns'>
@@ -175,7 +175,6 @@ Memory Address    byte[]           int[]            Rectangle[]
 
   </div>
 </div>
-
 
 ---
 
@@ -207,6 +206,14 @@ Memory Address    byte[]           int[]            Rectangle[]
 
   </div>
 </div>
+
+---
+
+![alt text](<images/Screenshot 2025-12-22 at 11.26.58 AM.png>)
+
+---
+
+![alt text](<images/Screenshot 2025-12-22 at 11.29.20 AM.png>)
 
 ---
 
@@ -316,4 +323,6 @@ Memory Address    byte[]           int[]            Rectangle[]
 
 ---
 
+![alt text](<images/Screenshot 2025-12-22 at 12.10.41 PM.png>)
 
+---
