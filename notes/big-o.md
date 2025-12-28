@@ -2,16 +2,23 @@
 
 - [CSD436: Performance Analysis ("Big O")](#csd436-performance-analysis-big-o)
   - [Case Study](#case-study)
-  - [Example: Factorial](#example-factorial)
-  - [Order-of-growth Classifications](#order-of-growth-classifications)
-  - [Polynomial vs Exponential](#polynomial-vs-exponential)
-  - [N lg N](#n-lg-n)
+    - [Activity](#activity)
+  - [Recursive Runtimes](#recursive-runtimes)
+    - [Activity](#activity-1)
+  - [Common Big Os](#common-big-os)
+    - [Polynomial vs Exponential](#polynomial-vs-exponential)
+    - [N lg N vs N](#n-lg-n-vs-n)
   - [Best/Worst/Average Case](#bestworstaverage-case)
-  - [Recurrence Calculations](#recurrence-calculations)
+    - [Activity](#activity-2)
   - [Amortized Cost](#amortized-cost)
+    - [Activity](#activity-3)
 
+---
 
 ## Case Study
+
+<div class='columns'>
+  <div>
 
 Q. Sort a list of integers between 0 (inclusive) and 1000 (exclusive).
 
@@ -24,39 +31,93 @@ Possible solutions:
 3. Use a *divide-and-conquer* algorithm like quicksort or mergesort
 4. Use a *counting array* i.e. for each integer $i$ increment the count at index $i$
 
-Which of the above solutions are reasonable? Which are optimal? Which one will you choose and why?
+  </div>
+  <div>
+
+Which one will you choose?
+
+![](images/pollev.excalidraw.png)
+
+  </div>
+</div>
 
 ---
 
-**Measure Runtimes**
+**How To Decide?**
+
+1. **Measure**
+
+    Code up each solution and measure runtimes for different list sizes and contents
+
+2. **Predict**
+
+    Analyze each algorithm to predict the runtimes for different list sizes and contents
+
+--- 
+
+**Measure**
 
 - Implement each solution in a program like [Sorter.java](/code/java/Sorter.java)
-- Measure runtimes for different list sizes
+- Measure runtimes for different list sizes (and contents)
 
-|          N | Permutator |    CAS |    DAQ | Counting |
-| ---------: | ---------: | -----: | -----: | -------: |
-|         10 |        1 s |      0 |      0 |        0 |
-|        100 |          - |      0 |      0 |        0 |
-|      1,000 |          - |   7 ms |      0 |        0 |
-|     10,000 |          - | 148 ms |   2 ms |     1 ms |
-|    100,000 |          - |  9.4 s |  14 ms |     3 ms |
-|  1,000,000 |          - |      - | 106 ms |     9 ms |
-| 10,000,000 |          - |      - | 786 ms |    54 ms |
-
-
-So looks like **counting sort** is the winner.
-
-And **permutation sort** is useless (it can't even sort a 100 items)
+|          N | Permutator $\times$ |    CAS |    DAQ | Counting $\checkmark$ |
+| ---------: | ------------------: | -----: | -----: | --------------------: |
+|         10 |                 1 s |      0 |      0 |                     0 |
+|        100 |                   - |      0 |      0 |                     0 |
+|      1,000 |                   - |   7 ms |      0 |                     0 |
+|     10,000 |                   - | 148 ms |   2 ms |                  1 ms |
+|    100,000 |                   - |  9.4 s |  14 ms |                  3 ms |
+|  1,000,000 |                   - |      - | 106 ms |                  9 ms |
+| 10,000,000 |                   - |      - | 786 ms |                 54 ms |
 
 ---
 
-**Analyze Algorithms**
+**Predict**
 
 - But we want to know which solution to build before we build it!
-- Calculate the runtime of each algorithm? Hard!
-- But can calculate the *order of growth* of the runtime as a *function of the problem size*
-- It denotes *how the runtime increase when the problem size increases* (with a few caveats)
-- It is expressed using the **"Big O" notation** $O(f(n))$
+- Calculate the runtime of each algorithm?
+
+```math
+T = \sum_i (c_i \times f_i) \\
+c_i \text{ is the cost of running instruction i (system dependent)} \\
+f_i \text{ is the frequency of running instruction i (system independent)} \\
+```
+
+<div class='columns'>
+
+```java
+List<Integer> countingSort() {
+  int[] counter = new int[1000];  // c ~ R
+  for (int value : items) {
+      counter[value]++;  // c ~ 3 (read, increment, write), f = N
+  }
+  ArrayList<Integer> result = new ArrayList<>(items.size()); // c ~ N
+  for (int i = 0; i < counter.length; i++) {
+      for (int j = 0; j < counter[i]; j++) {
+          result.add(i);  // c ~ 1 (write), f = N
+      }
+  }
+  return result; // c ~ 1
+}
+```
+
+```math
+\begin{align*}
+T &= R + 3N + N + N + 1\\
+  &= 5N + R + 1 \\
+S &= 4R + 4N \\
+\end{align*}
+```
+
+</div>
+
+- Tedious!
+
+---
+
+- Instead, calculate the *order of growth* of the runtime as a *function of the problem size*
+- It denotes *how the runtime increase when the problem size increases*, for large problem sizes
+- It is expressed using the **"Big O" notation**: $O(f(n))$
   - $n$ is the problem size
   - $f(n)$ is a function of $n$ 
 - There are a few caveats on $f(n)$ that simplify the analysis
@@ -68,8 +129,37 @@ And **permutation sort** is useless (it can't even sort a 100 items)
 
 - The above caveats mean that although $f(n)$ doesn't specify the precise runtime of a program, it does specify the **ratio of runtimes** for two different **large problem sizes** (thereby justifying the name order-of-growth)
     - $\frac{\text{runtime}(n_2)}{\text{runtime}(n_1)} = \frac{f(n_2)}{f(n_1)}$ for large $n_1$ and $n_2$
-  - What about small problem sizes?
-    - That's already fast, so no need to worry about it
+- What about small problem sizes?
+  - That's already fast, so no need to worry about it
+
+---
+
+<div class='columns'>
+
+```java
+List<Integer> countingSort() {
+  int[] counter = new int[1000];
+  for (int value : items) {
+      counter[value]++;  
+  }
+  ArrayList<Integer> result = new ArrayList<>(items.size()); 
+  for (int i = 0; i < counter.length; i++) {
+      for (int j = 0; j < counter[i]; j++) {
+          result.add(i);  
+      }
+  }
+  return result;
+}
+```
+
+```math
+\begin{align*}
+T &= O(R) + O(N) + O(N) + O(N) + O(1) &= O(R + N) \\
+S &= O(R) + O(N) &= O(R + N) \\
+\end{align*}
+```
+
+</div>
 
 ---
 
@@ -91,53 +181,218 @@ So, we could have known up front that counting sort is the best solution and per
 
 ---
 
-![alt text](<images/Screenshot 2025-12-19 at 1.41.17 PM.png>)
+### Activity
+
+<div class='columns'>
+  <div>
+
+**Runtime -> Big O**
+
+Two algorithms solve the same problem:
+
+Algorithm A: Runtime = 100n operations
+Algorithm B: Runtime = n² operations
+
+What is the Big-O runtime of each?
+1. $O(100n), O(n^2)$
+2. $O(n), O(n)$
+3. $O(n), O(n^2)$
+4. Not possible to tell
+
+  </div>
+  <div>
+
+![](images/pollev.excalidraw.png)
+
+  </div>
+</div>
 
 ---
 
-## Example: Factorial
+<div class='columns'>
+  <div>
+
+**Doubling Ratio**
+
+Two algorithms solve the same problem:
+
+Algorithm A: Runtime = 100n operations
+Algorithm B: Runtime = n² operations
+
+How much longer does each algorithm take to run when $n$ is doubled?
+1. No change
+2. $2\times, 4\times$
+3. $2\times, 2\times$
+4. Not possible to tell
+
+  </div>
+  <div>
+
+![](images/pollev.excalidraw.png)
+
+  </div>
+</div>
+
+---
+
+<div class='columns'>
+  <div>
+
+**Small N**
+
+Two algorithms solve the same problem:
+
+Algorithm A: Runtime = 100n operations
+Algorithm B: Runtime = n² operations
+
+For n = 50, which algorithm is faster?
+1. A ($100n$)
+2. B ($n^2$)
+3. Same
+4. Not possible to tell
+
+  </div>
+  <div>
+
+![](images/pollev.excalidraw.png)
+
+  </div>
+</div>
+
+---
+
+<div class='columns'>
+  <div>
+
+**Large N**
+
+Two algorithms solve the same problem:
+
+Algorithm A: Runtime = 100n operations
+Algorithm B: Runtime = n² operations
+
+For n = 1,000, which algorithm is faster?
+1. A ($100n$)
+2. B ($n^2$)
+3. Same
+4. Not possible to tell
+
+  </div>
+  <div>
+
+![](images/pollev.excalidraw.png)
+
+  </div>
+</div>
+
+---
+
+**Algorithm 1 Big O**
+
+<div class='columns'>
+  <div>
 
 ```java
-public static long factorial(long n) {
+public static long mystery(long n) {
     long result = 1;
-    for (long i = 1; i <= n; i++) {
-        result = result * i;
+    for (long i = 1; i <= n; i = i * 2) {
+        result = result + i;
     }
     return result;
 }
 ```
 
-Somewhat precise runtime:
-- $1 + n \times 2 + 1 = 2n + 2$
-  
-Keeping only the leading term with coefficient 1, the runtime becomes:
-- $O(n)$
+What's the runtime order-of-growth?
+1. $O(1)$
+2. $O(\lg n)$
+3. $O(n)$
+4. $O(n \lg n)$
+5. $O(n^2)$
 
-What does this mean?
-- When $n$ doubles, the runtime is expected to double as well (at least for large values of n)
+</div>
+  <div>
 
----
+![](images/pollev.excalidraw.png)
 
-**Verify Growth**
-
-Results from measurements:
-
-
-| n     | seconds | measured-ratio | O-ratio |
-| ----- | ------- | -------------- | ------- |
-| 100   | 0.01    |                |         |
-| 200   | 0.01    | 2.20           | 2.0     |
-| 400   | 0.02    | 2.18           | 2.0     |
-| 800   | 0.05    | 2.17           | 2.0     |
-| 1600  | 0.11    | 2.06           | 2.0     |
-| 3200  | 0.22    | 2.07           | 2.0     |
-| 6400  | 0.44    | 1.96           | 2.0     |
-| 12800 | 0.87    | 2.00           | 2.0     |
-| 25600 | 1.75    | 2.00           | 2.0     |
+  </div>
+</div>
 
 ---
 
-**Recursive Factorial**
+**Algorithm 2 Big O**
+
+<div class='columns'>
+  <div>
+
+```java
+public static long mystery(long n) {
+    long result = 1;
+    for (long i = 1; i <= n; i = i * 2) {
+      result = result + i;
+      for (long j = 0; j < i; j++) {
+        result = result + j;
+    }
+    return result;
+}
+```
+
+What's the runtime order-of-growth?
+1. $O(1)$
+2. $O(\lg n)$
+3. $O(n)$
+4. $O(n \lg n)$
+5. $O(n^2)$
+
+</div>
+  <div>
+
+![](images/pollev.excalidraw.png)
+
+  </div>
+</div>
+
+---
+
+**Algorithm 3 Big O**
+
+<div class='columns'>
+  <div>
+
+```java
+public static long mystery(long n) {
+    long result = 1;
+    for (long i = 1; i <= n; i = i * 2) {
+      result = result + i;
+      for (long j = 0; j < n; j++) {
+        result = result + j;
+    }
+    return result;
+}
+```
+
+What's the runtime order-of-growth?
+1. $O(1)$
+2. $O(\lg n)$
+3. $O(n)$
+4. $O(n \lg n)$
+5. $O(n^2)$
+
+</div>
+  <div>
+
+![](images/pollev.excalidraw.png)
+
+  </div>
+</div>
+
+---
+
+## Recursive Runtimes
+
+<div class='columns'>
+  <div>
+
+**e.g. factorial (recursive)**
 
 ```java
 public static long factorial(long n) {
@@ -149,23 +404,128 @@ public static long factorial(long n) {
 ```
 
 ```math
+\boxed{T(n) = T(n - 1) + O(1)}
+```
+
+  </div>
+  <div>
+
+1. Unroll the recurrence:
+
+```math
 \begin{align*}
 T(n) &= T(n - 1) + 1 \\
      &= T(n - 2) + 1 + 1 \text { (unroll) } \\
-     &= 1 + ... + 1 + 1 \text{ (n times) } \\
+     &= T(n - k) + k \text{ ,where } k \in {1, 2, ..., ?} \\
+\end{align*}
+```
+
+2. Find max $k$
+
+```math
+\begin{align*}
+n - k &>= 1 \\
+\implies k &<= n - 1
+\end{align*}
+```
+
+3. Plug in max $k$
+  
+```math
+\begin{align*}
+T(n) &= T(n - k) + k  \\
+     &= T(1) + n - 1 \\
+     &= 1 + n - 1 \\
      &= n
 \end{align*}
 ```
 
-Same runtime growth as for the iterative solution.
+So, $\boxed{T(n) = O(n)}$, same as for the iterative solution.
+
+  </div>
+</div>
 
 ---
 
-![alt text](<images/Screenshot 2025-12-19 at 1.47.51 PM.png>)
+**e.g. divide-and-conquer sort**
+
+$T(n) = \boxed{2 \times T(n/2) + n}$
+
+1. Unroll the recurrence:
+
+```math
+\begin{align*}
+  T(n) &= 2 T(n/2) + n \\
+       &= 4T(n/4) + n + n \\
+       &= 8T(n/8) + n + n + n \\
+       &= 2^k T(n/2^k) + kn \text{ , where } k \in {1, 2, ..., ?}
+\end{align*}
+```
+
+2. Find max $k$
+
+```math
+\begin{align*}
+\frac{n}{2^k} &>= 1 \\
+\implies 2^k &<= n \\
+\implies k &<= \lg n
+\end{align*}
+```
+
+3. Plug in max $k$
+
+```math
+\begin{align*}
+T(n) &= 2^k T(n/2^k) + kn \\
+     &= 2^{\lg n} \times T(1) + (\lg n) \times n \\
+     &= n + n \lg n \\
+     &= \boxed{O(n \lg n)}
+\end{align*}
+```
 
 ---
 
-## Order-of-growth Classifications
+### Activity
+
+**Find-max (recursive)**
+
+<div class='columns'>
+  <div>
+
+```java
+int findMax(int[] a, int start, int end) {
+    if ((end - start) == 1) {
+      return a[start];
+    }
+    int mid = (end - start) / 2;
+    int maxLeft = findMax(start, mid);
+    int maxRight = findMax(mid, end);
+    if (maxLeft < maxRight) {
+      return maxRight;
+    }
+    return maxLeft
+}
+```
+
+Runtime recurrence: $\boxed{T(n) = 2T(n/2) + 1}$
+
+What's the runtime order-of-growth?
+1. $O(1)$
+2. $O(\lg n)$
+3. $O(n)$
+4. $O(n \lg n)$
+
+</div>
+  <div>
+
+![](images/pollev.excalidraw.png)
+
+  </div>
+</div>
+
+---
+
+## Common Big Os
 
 Here are the most common order-of-growth classifications:
 | $O$           | description  | doubling ratio | example programs          | notes                                     |
@@ -184,7 +544,7 @@ Here are the most common order-of-growth classifications:
 
 ---
 
-## Polynomial vs Exponential
+### Polynomial vs Exponential
 
 A supercomputer can execute ~$10^{18}$ instructions per second (exaflop)
 
@@ -198,7 +558,7 @@ A supercomputer can execute ~$10^{18}$ instructions per second (exaflop)
 
 ---
 
-## N lg N
+### N lg N vs N
 
 Consider $f_1(n) = n, f_2(n) = n \lg n, f_3(n) = n^2$
 
@@ -220,6 +580,9 @@ Conclusion: $n \lg n$ is close to linear for large n
 
 ## Best/Worst/Average Case
 
+<div class='columns'>
+  <div>
+
 **Three cases for any algorithm:**
 
 **Best case:** Fastest possible runtime
@@ -228,76 +591,128 @@ Conclusion: $n \lg n$ is close to linear for large n
 
 **Average case:** Expected runtime on random inputs
 
-- Example: Linear search on average → O(n/2) = O(n)
+- Example: Linear search on average → O(n)
+
+```math
+\frac{1}{n} (1 + 2 + ... + n) = \frac{1}{n} \times \frac{n(n+1)}{2} = O(n)
+```
 
 **Worst case:** Slowest possible runtime
 
 - Example: Linear search finds element last → O(n)
 
----
+  </div>
+  <div>
 
-![alt text](<images/Screenshot 2025-12-19 at 1.54.21 PM.png>)
+Which case to use?
+- **best**: not very useful
+- **avg**: useful for expected performance on different inputs
+- **worst**: useful for upper bound on worst performance (how bad can it get)
 
----
-
-## Recurrence Calculations
-
-e.g. divide-and-conquer sort: 
-
-$T(n) = \boxed{2 \times T(n/2) + n}$
-
-Unroll the recurrence:
-
-```math
-\begin{align*}
-  T(n) &= 2 T(n/2) + n \\
-       &= 4T(n/4) + n + n \\
-       &= 8T(n/8) + n + n + n \\
-       &= 2^k T(n/2^k) + kn \text{ (k is an integer between 1 and lg n)}
-\end{align*}
-```
-
-Why $\lg n$?
-
-```math
-k = \lg n \implies \frac{n}{2^k} = \frac{n}{2^{\lg n}} = \frac{n}{n} = 1 \\
-\text{The problem can't be reduced any further}
-```
-
-So,
-
-```math
-T(n) = 2^{\lg n} T(1) + n \lg n = n + n \lg n = \boxed{O(n \lg n)}
-```
+  </div>
+</div>
 
 ---
 
-**Another One**
+### Activity
 
-e.g. recursively finding max
+**Binary search best case**
 
-$T(n) = \boxed{2 \times T(n/2) + 1}$
+<div class='columns'>
+  <div>
 
-Unroll the recurrence:
+Which input is the best case for binary search?
 
-```math
-\begin{align*}
-  T(n) &= 2 T(n/2) + 1 \\
-       &= 4T(n/4) + 2 + 1 \\
-       &= 8T(n/8) + 4 + 2 + 1 \\
-       &= 2^k T(n/2^k) + 2^k - 1
-\end{align*}
-```
+1. target is the first item
+2. target is the middle item
+3. target is the last item
+4. target is not in the sorted list
 
-For $k = \lg n$,
+  </div>
 
-```math
-T(n) = 2^{\lg n} T(1) + 2^{\lg n} - 1 = n + n - 1 = 2n - 1 = \boxed{O(n)}
-```
+![](images/pollev.excalidraw.png)
+
+</div>
 
 ---
 
-![alt text](<images/Screenshot 2025-12-19 at 3.04.10 PM.png>)
+**Binary search best case runtime**
+
+<div class='columns'>
+  <div>
+
+What is the best case runtime for binary search?
+
+1. $O(1)$
+2. $O(\lg n)$
+3. $O(n)$
+4. $O(n \lg n)$
+
+  </div>
+
+![](images/pollev.excalidraw.png)
+
+</div>
+
+---
+
+**Binary search worst case**
+
+<div class='columns'>
+  <div>
+
+Which input is the worst case for binary search?
+
+1. target is the first item
+2. target is the middle item
+3. target is the last item
+4. target is not in the sorted list
+
+  </div>
+
+![](images/pollev.excalidraw.png)
+
+</div>
+
+---
+
+**Binary search worst case runtime**
+
+<div class='columns'>
+  <div>
+
+What is the worst case runtime for binary search?
+
+1. $O(1)$
+2. $O(\lg n)$
+3. $O(n)$
+4. $O(n \lg n)$
+
+  </div>
+
+![](images/pollev.excalidraw.png)
+
+</div>
+
+---
+
+**Binary search average case runtime**
+
+<div class='columns'>
+  <div>
+
+What is the average case runtime for binary search?
+
+1. $O(1)$
+2. $O(\lg n)$
+3. $O(n)$
+4. $O(n \lg n)$
+
+  </div>
+
+![](images/pollev.excalidraw.png)
+
+</div>
 
 ---
 
@@ -322,12 +737,63 @@ Sequence of insertions:
 | 7         | 7    | 8        | 1    | space available         |
 | 8         | 8    | 8        | 1    | space available         |
 
+<div class='columns'>
+  <div>
+
+Analysis for 8 insertions:
+
 - Worst-case cost of one insertion = O(n)
 - Total cost of 8 insertions = 15
-- Amortized cost over 8 insertions = $\frac{15}{8} = O(1)$
+- Amortized cost over 8 insertions = $\frac{15}{8} = 1.875$
+
+  </div>
+  <div>
+
+Analysis for $2^k$ insertions: 
+
+- The resizes will happen on insertion numbers $2, 3, 5, 9, ..., (2^{k-1} + 1)$
+- The number of copies will be $1, 2, 4, ..., 2^{k-1}$
+- So the total number of copies = $1 + 2 + 4 + ... + 2^{k-1} = 2^k - 1$
+- So the amortized cost of copies = $\frac{2^k - 1}{2^k} = O(1)$
+
+  </div>
+</div>
 
 ---
 
-![alt text](<images/Screenshot 2025-12-19 at 3.05.22 PM.png>)
+### Activity
+
+**Dynamic array with additive increase**
+
+<div class='columns'>
+  <div>
+
+Suppose you implement a dynamic array with a +3 growth strategy i.e. when the array is out of space on an insertion, add 3 to the capacity.
+
+| Operation | Size | Capacity | Cost | Why?                    |
+| --------- | ---- | -------- | ---- | ----------------------- |
+| 1         | 1    | 1        | 1    | insert into empty array |
+| 2         | 2    | 4        | 2    | +3                      |
+| 3         | 3    | 4        | 1    | space available         |
+| 4         | 4    | 4        | 1    | space available         |
+| 5         | 5    | 7        | 5    | +3                      |
+| 6         | 6    | 7        | 1    | space available         |
+| 7         | 7    | 7        | 1    | space available         |
+| 8         | 8    | 10       | 8    | +3                      |
+
+- Total copies after $n = (3k+2)$ insertions is $1 + 4 + 7 + ... + (3k+1) = 3k(k+1)/2 + k + 1 = O(k^2)$
+
+What is the amortized cost of an insertion?
+
+1. $O(1)$
+2. $O(\lg n)$
+3. $O(n)$
+4. $O(n \lg n)$
+
+  </div>
+
+![](images/pollev.excalidraw.png)
+
+</div>
 
 ---
