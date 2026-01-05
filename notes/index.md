@@ -3,8 +3,6 @@
 - [Tech interviews](tech-interviews.md)
 - [Big O](big-o.md)
 - [Lists](lists.md)
-  - Random access lists (Arrays & Strings, Resizable variants)
-  - Sequential access lists (Linked lists)
 - Techniques
   - Problem-solving
   - Algorithmic (Brute Force, Divide and Conquer, Greedy, Recursion, Dynamic programming, Randomized, Backtracking)

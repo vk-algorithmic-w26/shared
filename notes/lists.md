@@ -2,11 +2,15 @@
 
 - [CSD436: Lists](#csd436-lists)
   - [What's A List?](#whats-a-list)
-  - [Array](#array)
-  - [Dynamic Array](#dynamic-array)
-  - [Circular Array](#circular-array)
-  - [LinkedList](#linkedlist)
+  - [Types Of Lists](#types-of-lists)
+    - [Static Array](#static-array)
+    - [Dynamic Array](#dynamic-array)
+    - [Circular Array](#circular-array)
+      - [Activity: Circular Array](#activity-circular-array)
+      - [Activity: Choose Array Type](#activity-choose-array-type)
+    - [LinkedList](#linkedlist)
   - [Iterator Pattern](#iterator-pattern)
+  - [Activity: All List Types](#activity-all-list-types)
 
 
 ## What's A List?
@@ -21,7 +25,33 @@
 
 ---
 
-## Array
+## Types Of Lists
+
+<div class='columns'>
+  <div>
+
+**Arrays**
+
+1. Static
+2. Dynamic
+3. Circular
+   1. Static
+   2. Dynamic
+
+  </div>
+  <div>
+
+**Linked Lists**
+1. Singly-linked
+2. Doubly-linked
+
+  </div>
+</div>
+
+
+---
+
+### Static Array
 
 ![](images/array.excalidraw.svg)
 
@@ -79,7 +109,7 @@ Memory Address    byte[]           int[]            Rectangle[]
 ![](images/array.excalidraw.svg)
 
 
-- Random access to items
+- Random access to a fixed number of items
   - Sort
   - Binary search
   - Palindrome/Reversal (strings as arrays)
@@ -103,7 +133,7 @@ Memory Address    byte[]           int[]            Rectangle[]
 
 ---
 
-## Dynamic Array
+### Dynamic Array
 
 ![](images/array-dynamic.excalidraw.svg)
 
@@ -152,7 +182,7 @@ Memory Address    byte[]           int[]            Rectangle[]
 
 ---
 
-## Circular Array
+### Circular Array
 
 ![](images/array-circular.excalidraw.svg)
 
@@ -209,17 +239,132 @@ Memory Address    byte[]           int[]            Rectangle[]
 
 ---
 
-![alt text](<images/Screenshot 2025-12-22 at 11.26.58 AM.png>)
+#### Activity: Circular Array
+
+<div class='columns'>
+  <div>
+
+Q1. A circular array has a capacity of 5. It contains 3 items. The front item is at index 4. At which index is the back item?
+
+1. 0
+2. 1
+3. 2
+4. 3
+5. 4
+
+  </div>
+  <div>
+
+  ![](images/pollev.excalidraw.png) 
+
+  </div>
+</div>
 
 ---
 
-![alt text](<images/Screenshot 2025-12-22 at 11.29.20 AM.png>)
+<div class='columns'>
+  <div>
+
+Q2. Which one of the following states of a circular array denotes that the list is completely full?
+
+1. front = 2, back = 3
+2. front = 2, back = 0
+3. front = 2, back = 1
+4. front = 2, back = 2
+
+  </div>
+  <div>
+
+  ![](images/pollev.excalidraw.png) 
+
+  </div>
+</div>
 
 ---
 
-## LinkedList 
+#### Activity: Choose Array Type
 
-> The $i^{th}$ element can be accessed only by starting at the beginning of the list and accessing each element until the $i^{th}$ element
+<div class='columns'>
+  <div>
+
+Q1. Interview: 'Implement a stack (LIFO: push/pop at one end).' Best choice?
+
+1. static array
+2. dynamic array
+3. static circular array
+4. dynamic circular array
+
+  </div>
+  <div>
+
+  ![](images/pollev.excalidraw.png) 
+
+  </div>
+</div>
+
+---
+
+<div class='columns'>
+  <div>
+
+Q2. Interview: 'Implement a queue (FIFO: add back, remove front).' Best choice?
+
+1. static array
+2. dynamic array
+3. static circular array
+4. dynamic circular array
+
+  </div>
+  <div>
+
+  ![](images/pollev.excalidraw.png) 
+
+  </div>
+</div>
+
+---
+
+<div class='columns'>
+  <div>
+
+Q3. Interview: 'Track last 10 user actions for undo. When 11th action occurs, oldest is lost.' Best choice?
+
+1. static array
+2. dynamic array
+3. static circular array
+4. dynamic circular array
+
+  </div>
+  <div>
+
+  ![](images/pollev.excalidraw.png) 
+
+  </div>
+</div>
+
+---
+
+<div class='columns'>
+  <div>
+
+Q4. Interview: 'Store exactly 1000 high scores (sorted). Support get by index, no insertions/deletions.' Best choice?
+
+1. static array
+2. dynamic array
+3. static circular array
+4. dynamic circular array
+
+  </div>
+  <div>
+
+  ![](images/pollev.excalidraw.png) 
+
+  </div>
+</div>
+
+---
+
+### LinkedList 
 
 - Node
   
@@ -236,6 +381,9 @@ Memory Address    byte[]           int[]            Rectangle[]
 - Less useful variants
   - singly-linked w/ head+tail
   - doubly-linked w/ head-only
+
+- Sequential access!
+  - The $i^{th}$ element can be accessed only by starting at the beginning of the list and accessing each element until the $i^{th}$ element
 
 ---
 
@@ -323,6 +471,108 @@ Memory Address    byte[]           int[]            Rectangle[]
 
 ---
 
-![alt text](<images/Screenshot 2025-12-22 at 12.10.41 PM.png>)
+## Activity: All List Types
+
+<div class='columns'>
+  <div>
+
+Q1. Interview: 'When would you definitely choose a linked list over any array variant?' Best answer?
+
+1. When you need O(1) insertion/deletion at the beginning of the list
+2. When you need O(1) insertion/deletion after an arbitrary item that the code has a reference to
+3. When memory isn't a concern
+4. When you don't need random access
+
+  </div>
+  <div>
+
+  ![](images/pollev.excalidraw.png) 
+
+  </div>
+</div>
+
+---
+
+<div class='columns'>
+  <div>
+
+
+Q2. Interview: 'Compare cache performance: array vs linked list for sequential access.' Which is faster and why?
+
+1. Linked list - less data per node
+2. Array - contiguous memory exploits CPU cache
+3. Same - both are O(n)
+4. Depends on data size
+
+  </div>
+  <div>
+
+  ![](images/pollev.excalidraw.png) 
+
+  </div>
+</div>
+
+---
+
+<div class='columns'>
+  <div>
+
+
+Q3. Interview: 'Implement a hash table with collision handling via chaining.' What do you use for collision chains?
+
+1. Dynamic Arrays
+2. Singly-Linked Lists
+3. Doubly-Linked Lists
+4. Circular Arrays
+
+  </div>
+  <div>
+
+  ![](images/pollev.excalidraw.png) 
+
+  </div>
+</div>
+
+---
+
+<div class='columns'>
+  <div>
+
+
+Q4. Interview: 'Given a sorted array and sorted linked list, which is faster for finding if value X exists?'
+
+1. Array is faster - O(log n) vs O(n)
+2. Linked list is faster - O(1) traversal
+3. Both are O(n)
+4. Depends on size
+
+  </div>
+  <div>
+
+  ![](images/pollev.excalidraw.png) 
+
+  </div>
+</div>
+
+---
+
+<div class='columns'>
+  <div>
+
+
+Q5. You implement a task queue with frequent add-back and remove-front operations. Interviewer asks: 'Which type of list is best for this?'
+
+1. Linked lists
+2. Circular arrays
+3. Static arrays
+4. Dynamic arrays
+
+  </div>
+  <div>
+
+  ![](images/pollev.excalidraw.png) 
+
+  </div>
+</div>
 
 ---
