@@ -12,12 +12,13 @@
   - [Iterator Pattern](#iterator-pattern)
   - [Activity: All List Types](#activity-all-list-types)
 
+---
 
 ## What's A List?
 
 > A **list** is a sequence of values (of the same type)
 
-- sequence => positions matters
+- "sequence" => positions matters
 - Examples:
   - List of Integers: `[6, 42, -18, 7, -999]`
   - List of Strings: `["to", "be", "or", "not", "to", "be"]`
@@ -53,9 +54,15 @@
 
 ### Static Array
 
+<div class='columns'>
+  <div>
+
 ![](images/array.excalidraw.svg)
 
-- Built-in data type in most (all?) languages
+  </div>
+  <div>
+
+- Built-in data type in many languages (notable exceptions python, lisp, scheme, ...)
 
     ```java
     // java
@@ -99,6 +106,9 @@ Memory Address    byte[]           int[]            Rectangle[]
 └──────────────┴──────────────┴────────────────┴─────────────────────────┘
 ```
 
+  </div>
+</div>
+
 ---
 
 **When to use an array?**
@@ -135,7 +145,13 @@ Memory Address    byte[]           int[]            Rectangle[]
 
 ### Dynamic Array
 
+<div class='columns'>
+  <div>
+  
 ![](images/array-dynamic.excalidraw.svg)
+
+  </div>
+  <div>
 
 ```java
   // java
@@ -149,6 +165,9 @@ Memory Address    byte[]           int[]            Rectangle[]
   - Optionally, on delete, if too empty, allocate smaller array (e.g. 0.5x) and copy items
 
     ![](images/array-grow.excalidraw.svg)
+
+  </div>
+</div>
 
 ---
 
@@ -382,8 +401,14 @@ Q4. Interview: 'Store exactly 1000 high scores (sorted). Support get by index, n
   - singly-linked w/ head+tail
   - doubly-linked w/ head-only
 
-- Sequential access!
-  - The $i^{th}$ element can be accessed only by starting at the beginning of the list and accessing each element until the $i^{th}$ element
+- Salient properties
+  1. Sequential access
+
+      The $i^{th}$ element can be accessed only by starting at the beginning of the list and accessing each element until the $i^{th}$ element
+
+  2. Non-contiguous memory (perf implications)
+
+  3. Dynamic size 
 
 ---
 
@@ -412,6 +437,10 @@ Q4. Interview: 'Store exactly 1000 high scores (sorted). Support get by index, n
   - Hash table collision list
   - ...
 
+- Most similar to dynamic circular array
+  - Linked list is better for space efficiency and consistent performance (not amortized)
+  - Dynamic circular array is better only when random access is needed 
+
   </div>
   <div>
 
@@ -428,6 +457,19 @@ Q4. Interview: 'Store exactly 1000 high scores (sorted). Support get by index, n
 
   </div>
 </div>
+
+---
+
+**Common Interview Questions**
+
+- Linked lists used to be a common staple of interviews a while ago
+- Not so much any more
+- For posterity, here are some famous problems
+
+  1. Reverse a linked list
+  2. Determine whether a linked list has a loop (hint: racing pointers)
+  3. Merge two sorted linked lists
+  4. Find the middle of a linked list (hint: racing pointers)
 
 ---
 
@@ -562,10 +604,10 @@ Q4. Interview: 'Given a sorted array and sorted linked list, which is faster for
 
 Q5. You implement a task queue with frequent add-back and remove-front operations. Interviewer asks: 'Which type of list is best for this?'
 
-1. Linked lists
-2. Circular arrays
-3. Static arrays
-4. Dynamic arrays
+1. Singly-linked list with head and tail pointers
+2. Doubly-linked list with head and tail pointers
+3. Dynamic circular array
+4. Static circular array
 
   </div>
   <div>

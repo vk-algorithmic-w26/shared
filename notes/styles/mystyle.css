@@ -15,9 +15,14 @@ h2 {
     margin: 1rem;
 }
 
+.columns>:first-child {
+    padding-right: 2em;
+    border-right: solid 1px;
+}
+
 /* To separate out each "slide" */
 hr {
-    padding-top: 10rem;
+    padding-top: 20rem;
     background-color: #fafafa;
     border: none;
 }
