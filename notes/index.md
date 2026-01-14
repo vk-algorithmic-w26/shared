@@ -3,7 +3,7 @@
 - [Tech interviews](tech-interviews.md)
 - [Big O](big-o.md)
 - [Lists](lists.md)
-- Techniques
+- [Techniques](techniques.md)
   - Problem-solving
   - Algorithmic (Brute Force, Divide and Conquer, Greedy, Recursion, Dynamic programming, Randomized, Backtracking)
 - Sorting & Searching
