@@ -1,5 +1,9 @@
 {
     "markdown.styles": [
         "notes/styles/mystyle.css"
+    ],
+    "slidev.include": [
+        "**/slides.md",
+        "notes/techniques-slidev.md"
     ]
 }

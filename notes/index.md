@@ -3,9 +3,7 @@
 - [Tech interviews](tech-interviews.md)
 - [Big O](big-o.md)
 - [Lists](lists.md)
-- [Techniques](techniques.md)
-  - Problem-solving
-  - Algorithmic (Brute Force, Divide and Conquer, Greedy, Recursion, Dynamic programming, Randomized, Backtracking)
+- [Techniques](techniques-slidev.pdf)
 - Sorting & Searching
 - Queues (LIFO, FIFO, Priority)
 - Sets & Maps (Hash, BST)
