@@ -56,13 +56,19 @@ layout: two-cols
 Solve simpler problem, then generalize to full problem
 </AdmonitionType>
 
+<v-clicks>
+
 - Simpler problem: lines instead of rectangles
  - Given two horizontal lines, determine whether they overlap
    - Each line is specified as $[x, w]$ where $x$ is the coordinate of the left point of the line and $w$ is the width of the line
  - Given two vertical lines, determine whether they overlap
    - Each line is specified as $[y, h]$ where $y$ is the coordinate of the top point of the line and $h$ is the height of the line.
 
+</v-clicks>
+
 ::right::
+
+<v-clicks>
 
 <AdmonitionType type="tip">
 
@@ -75,6 +81,8 @@ Manually work through examples
 - When do two horizontal/vertical lines overlap? 
 - Solution for horizontal/vertical lines?
 - Generalization to rectangles?
+
+</v-clicks>
 
 <!--
 ```java
@@ -117,6 +125,8 @@ boolean isOverlapping(Rectangle r1, Rectangle r2) {
 
 ### Case Study: Permutations
 
+<v-clicks>
+
 > Print all permutations of a string (assume all characters are unique).
 
 <AdmonitionType type="tip">
@@ -133,6 +143,8 @@ P("al")   = {"al", "la"}
 P("alg")  = For each string in P("al"), insert "g" in each location
           = {"alg", "agl", "gal", "lag", "lga", "gla"}        
 ```
+
+</v-clicks>
 
 <!--
 ```java
@@ -170,6 +182,8 @@ layout: two-cols-header
 
 ::left::
 
+<v-clicks>
+
 <AdmonitionType type="tip">
 
 Use the "best conceivable runtime" to guide progress towards an efficient solution
@@ -178,8 +192,11 @@ Use the "best conceivable runtime" to guide progress towards an efficient soluti
 - e.g. find kth largest/smallest among N unsorted items
 - BCR is O(N) because you have to inspect every item.
 
+</v-clicks>
+
 ::right::
 
+<v-clicks>
 
 <AdmonitionType type="tip">
 
@@ -187,6 +204,8 @@ Datastructures brainstorm
 </AdmonitionType>
 
 -  e.g. consider all list variants (static/dynamic array, circular array, single/double linked lists) when you need a list
+
+</v-clicks>
 
 ---
 layout: section
@@ -206,6 +225,8 @@ layout: two-cols-header
 
 ::left::
 
+<v-clicks>
+
 ```java
 int fibonacciBad(int n) {
   if (n <= 1) {
@@ -223,7 +244,11 @@ T(n) &= T(n - 1) + T(n - 2) + 1 \\
 \end{align*}
 $$
 
+</v-clicks>
+
 ::right::
+
+<v-clicks>
 
 ```java
 int fibonacciGood(int n) {
@@ -243,9 +268,13 @@ T(n) &= O(n) \\
 \end{align*}
 $$
 
+</v-clicks>
+
 ---
 
 #### Case Study: Money Change
+
+<v-clicks>
 
 > Make change for some amount of money using the minimum number coins/bills using denominations in a currency
 
@@ -270,6 +299,8 @@ $$
 - Avoid duplicate work in recursive calls by using dynamic programming
   - Runtime $O(\text{coins.length} * \text{amount})$ with dynamic programming
 
+</v-clicks>
+
 ---
 layout: two-cols-header
 ---
@@ -277,6 +308,8 @@ layout: two-cols-header
 ### Greedy Algorithms
 
 ::left::
+
+<v-clicks>
 
 - At each step make the best choice for that step
 - Sometimes gives the optimal result
@@ -297,10 +330,13 @@ layout: two-cols-header
     return numCoins;
   }
   ```
+</v-clicks>
 
 ::right::
 
+<v-clicks>
 <Transform :scale="0.8">
+
 
 | Algorithm               | Time                                       | Notes                                           |
 | ----------------------- | ------------------------------------------ | ----------------------------------------------- |
@@ -309,10 +345,13 @@ layout: two-cols-header
 | greedy                  | $O(\text{coins.length})$                   | linear (fastest, but not necessarily min coins) |
 
 </Transform>
+</v-clicks>
 
 ---
 
 #### Other Greedy Examples
+
+<v-clicks>
 
 1. Approximate **bin packing** (exact algorithm is exponential in the number of items)
 
@@ -327,6 +366,8 @@ layout: two-cols-header
     -  leaves are characters
     -  left/right branches are 0/1
 
+</v-clicks>
+
 ---
 layout: two-cols-header
 ---
@@ -334,6 +375,8 @@ layout: two-cols-header
 ### Divide And Conquer
 
 ::left::
+
+<v-clicks>
 
 - Divide: smaller sub problems are solved recursively
 - Conquer: the sub solutions are used to construct the full solution
@@ -344,15 +387,22 @@ $$
 T(n) = 2 \times T\left(\frac{n}{2}\right) + n = O(n \lg n)
 $$
 
+</v-clicks>
+
 ::right::
 
+<v-clicks>
+
 Examples:
+
 - Quicksort, mergesort
   - $n \lg n$
 - Max subsequence
   - $n^3, n^2, \boxed{n \lg n}, n$
 - Quick select kth smallest item
   - $T(n) = T(n/2) + n = O(n)$
+
+</v-clicks>
 
 ---
 hideInToc: true
