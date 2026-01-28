@@ -9,12 +9,9 @@ drawings:
 
 #  Techniques
 
-Play along at <br>
-https://slides.visheshk.org
+Follow along at https://slides.visheshk.org
 
 <QRCode value="https://slides.visheshk.org" :size="100" />
-
-<Poll question="Are you able to play along?" :answers="['Yes']" correctAnswer=0 displayResults="poll" controlled=True clearable=True />
 
 ---
 hideInToc: true
@@ -286,7 +283,8 @@ $$
 
     minCoins = amount;
     for (int coin : coins) {
-      int numCoins = 1 + solve(amount - coin);
+      if (coin > amount) continue;
+      int numCoins = 1 + solve(amount - coin, coins);
       if (numCoins < minCoins) {
         minCoins = numCoins;
       }
