@@ -4,8 +4,8 @@
 - [Big O](big-o.md)
 - [Lists](lists.md)
 - [Techniques](techniques-slidev.pdf)
+- [Queues](queues-slidev.pdf) (LIFO, FIFO, Priority)
 - Sorting & Searching
-- Queues (LIFO, FIFO, Priority)
 - Sets & Maps (Hash, BST)
 - Graphs
 - Math, Logic, Bit Manipulation
