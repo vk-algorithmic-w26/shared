@@ -3,7 +3,7 @@
         "notes/styles/mystyle.css"
     ],
     "slidev.include": [
-        "**/slides.md",
-        "notes/techniques-slidev.md"
+        "notes/techniques-slidev.md",
+        "notes/queues-slidev.md"
     ]
 }
