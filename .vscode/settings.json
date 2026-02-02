@@ -4,6 +4,7 @@
     ],
     "slidev.include": [
         "notes/techniques-slidev.md",
-        "notes/queues-slidev.md"
+        "notes/queues-slidev.md",
+        "notes/sets-maps-slidev.md"
     ]
 }
