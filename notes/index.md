@@ -5,7 +5,7 @@
 - [Lists](lists.md)
 - [Techniques](techniques-slidev.pdf)
 - [Queues](queues-slidev.pdf) (LIFO, FIFO, Priority)
-- [Sets & Maps]() (Hash, BST)
+- [Sets & Maps](sets-maps-slidev.pdf) (Hash, BST)
 - Sorting & Searching
 - Graphs
 - Math, Logic, Bit Manipulation
