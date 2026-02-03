@@ -140,14 +140,6 @@ layout: two-cols-header
 
 <img src="/images/heap.excalidraw.svg" />
 
-<v-click>
-<Poll 
-  question="Which of the following is NOT an efficient implementation"
-  :answers="['Static array', 'Dynamic array', 'Singly-linked List (head-only)']"
-  :correct="0"
-  displayResults="poll" controlled=True  clearable=True />
-</v-click>
-
 ---
 layout: two-cols-header
 ---
