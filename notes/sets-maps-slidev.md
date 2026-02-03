@@ -112,6 +112,12 @@ General Queues (FIFO, LIFO, Priority)
 </v-clicks>
 
 ---
+layout: section
+---
+
+# Hashing
+
+---
 layout: two-cols-header
 ---
 
@@ -233,3 +239,295 @@ Solution:
 <img src="/images/consistent-hashing.excalidraw.svg" />
 
 </v-clicks>
+
+---
+layout: section
+---
+
+# Balanced Search Trees
+
+---
+layout: two-cols-header
+---
+
+## What's a Tree?
+
+
+::left::
+
+<v-clicks>
+
+**Structure**: either empty or a node linked to zero or more (disjoint) trees
+
+![](/images/tree.excalidraw.png)
+
+</v-clicks>
+
+::right::
+
+<v-clicks>
+
+**Semantics**: a hierarchy (org, file system, DOM, ...)
+
+```mermaid
+graph
+  / --- Applications --- Safari
+  / --- Users --- visheshk --- Desktop
+  / --- More[...]
+  Applications --- MoreApps[...]
+  Users --- MoreUsers[...]
+  visheshk --- Downloads
+  visheshk --- MoreForUser[...]
+```
+
+</v-clicks>
+
+---
+layout: two-cols-header
+---
+
+## Anatomy matching game
+
+::left::
+
+- `Safari` is a **child** of ... <v-click>`Applications`</v-click>
+  
+    <v-click>
+    
+    `Applications` is the **parent** of `Safari`
+    </v-click>
+
+- `Safari` is a **descendant** of ... <v-click>`/`</v-click>
+  
+    <v-click>
+    
+    `/` is an **ancestor** of `Safari`
+    </v-click>
+- `Applications` is a **sibling** of ... <v-click>`Users`</v-click>
+- The **root** of the tree is ... <v-click>`/`</v-click>
+- A **leaf** of the tree is ... <v-click>`Desktop`</v-click>
+- An **internal** node of the tree is ...<v-click>`visheshk`</v-click>
+- The **height** of the tree is ...<v-click>`3`</v-click>
+
+::right::
+
+```mermaid
+graph
+  / --- Applications --- Safari
+  / --- Users --- visheshk --- Desktop
+  / --- More[...]
+  Applications --- MoreApps[...]
+  Users --- MoreUsers[...]
+  visheshk --- Downloads
+  visheshk --- MoreForUser[...]
+```
+ 
+
+---
+layout: image-right
+image: /images/st.excalidraw.svg
+---
+
+## What's a search tree?
+
+<v-clicks>
+
+- *Structure*: tree with an **ordering constraint** 
+  
+  (to enable efficient search by eliminating subtrees)
+
+- *Semantics*: an **ordered set** of keys
+- Two main types of search trees:
+  1. **Binary search trees**
+     - for memory-based search
+  2. **B trees** 
+     - for disk-based search
+
+</v-clicks>
+
+---
+layout: image-right
+image: /images/bst.excalidraw.svg
+background-size: 60%
+---
+
+## Binary Search Tree (BST)
+
+<v-clicks>
+
+1. A **binary tree** i.e. each node has at most 2 children
+2. Each node contains a **key** (*comparable*)
+3. The tree structure is constrained to have the following **ordering properties**
+
+     1. A node's key is larger than the key of every node in its left subtree
+     2. A node's key is smaller than the key of every node in its right subtree
+
+</v-clicks>
+
+---
+layout: image-right
+image: /images/bst.excalidraw.svg
+background-size: 60%
+---
+
+## Ordering ⇔ Search
+
+<v-clicks>
+
+- Ordering enables search by reducing the search space at every step
+
+- Reduce by how much?
+
+
+1. Balanced case: 
+
+    $$
+    T(n) = T(\mathbf{n/2}) + O(1) \implies \boxed{T(n) = O(\lg n)}
+    $$
+
+2. Unbalanced case (worst): 
+  
+    $$
+    T(n) = T(\mathbf{n - 1}) + O(1) \implies \boxed{T(n) = O(n)}
+    $$
+
+
+- General worst case: $\boxed{T(n) = O(\text{height})}$
+
+</v-clicks>
+
+---
+layout: image-right
+image: /images/bst.excalidraw.svg
+background-size: 60%
+---
+
+## Vote
+  
+<Poll question="How can we improve the worst case?" :answers="['We can\'t, use another data structure instead', 'Disallow pathological insert order', 'After every insert/delete, make small structural changes to restore the balance in any unbalanced subtree', 'After every insert/delete, recreate the BST using an optimal insertion order']" correctAnswer=2 displayResults="poll" controlled=True clearable=True />
+
+
+---
+layout: image-right
+image: /images/rotations.excalidraw.svg
+background-size: 60%
+---
+
+## Auto Balancing Trees
+
+<br>  
+
+Worst case: $\boxed{T(n) = O(\text{height}) = O(\lg n)}$
+
+<v-clicks>
+
+  1. **AVL** Trees
+     - height difference between left and right subtrees $\le 1$ for every node
+     - e.g. AVL rotations for the pathological insertion order 1, 3, 4, 5, 7, 8:
+  2. **Red-Black** Trees
+     - color-based rule ensure height $\le 2 \lg n$
+  3. ...
+
+</v-clicks>
+
+---
+layout: two-cols-header
+---
+
+## B Trees
+
+::left::
+
+<v-clicks>
+
+- Large data volume => **secondary storage** (SSD/HDD)
+- Latency rules of thumb
+
+  | Operation          | Time (in nanoseconds) |
+  | ------------------ | --------------------: |
+  | CPU cycle          |                    ~1 |
+  | Memory random read |                  ~100 |
+  | SSD random read    |               ~10,000 |
+  | HDD seek           |           ~10,000,000 |
+
+</v-clicks>
+
+::right::
+
+<v-clicks>
+
+- Changes the rules of the game: **minimize disk access**
+
+- Binary search tree not good enough
+  - Height for a billion records $\approx \lg 10^9 \approx 30$
+  - Too many disk accesses!
+
+</v-clicks>
+
+---
+layout: center
+---
+
+## Vote
+
+<Poll question="How can we improve on a binary search tree to reduce disk accesses?" :answers="['We can\'t, use a non-tree structure instead', 'Increase the tree branching factor from 2 to higher to reduce the tree height', 'Use an AVL tree to keep the BST balanced', 'Store all the data contiguously on disk']" correctAnswer=1 displayResults="poll" controlled=True clearable=True />
+  
+---
+layout: image-right
+image: /images/m-ary-height.excalidraw.svg
+background-size: 100%
+---
+
+## Increase Branching
+
+Height of balanced m-ary tree:
+
+ $\log_M N = \frac{\log_2 N}{\log_2 M} = \frac{\text{height of balanced BST}}{\log_2 M}$
+
+|    M | Height reduction factor |
+| ---: | ----------------------: |
+|    2 |                       1 |
+|    4 |                       2 |
+|   64 |                       6 |
+|  256 |                       8 |
+
+---
+layout: two-cols-header
+---
+
+## B-Tree
+
+<img src="/images/btree.excalidraw.svg" style="width: 600; height: auto;" />
+
+e.g. order 5 or 5-ary tree
+
+::left::
+
+<Transform :scale="0.8">
+<v-clicks>
+
+1. Each node represents a disk block (~4 KiB)
+2. Each non-leaf node contains up to $M - 1$ keys and $M$ links (block addresses of children nodes)
+
+   - Key $i$ is the smallest key in child $i+1$
+   - If a key is 32 bytes, then 
+     - <small>$32(M-1) +4M \le 4 \times 2^{10} \implies M \le 115$</small>
+
+</v-clicks>
+</Transform>
+
+::right:: 
+
+<Transform :scale="0.8">
+<v-clicks>
+
+3. Each leaf node stores the key-value records and contains up to $L$ records
+
+   - If a record is 256 bytes, then 
+     - <small>$256L \le 4 \times 2^{10} \implies L \le 16$</small>
+
+4. All non-leaf nodes (except root) have between $\lceil M/2 \rceil$ and $M$ children
+
+</v-clicks>
+</Transform>
+
