@@ -3,21 +3,42 @@ theme: neversink
 neversink_slug: 'Vishesh Khemani'
 addons:
   - slidev-component-poll
+pollSettings:
+  anonymous: true
 drawings:
   presenterOnly: true
 ---
 
 #  Sets/Maps
 
-Play along at https://slides.visheshk.org
+---
 
-<QRCode value="https://slides.visheshk.org" :size="100" />
+## Recap
 
-<Poll 
-  question="Are you able to play along?"
-  :answers="['yes']"
-  :correct="0"
-  displayResults="poll" controlled=True  clearable=True />
+```mermaid
+graph
+  subgraph Lists
+    DynamicArray
+    CircularArray
+    SinglyLinkedList
+    DoublyLinkedList
+  end
+
+  subgraph Queues
+    LIFO
+    FIFO
+    PQ
+  end
+
+  Node
+  SinglyLinkedList --> Node
+  DoublyLinkedList --> Node
+  LIFO --> DynamicArray
+  LIFO --> SinglyLinkedList
+  FIFO --> CircularArray
+  FIFO --> DoublyLinkedList
+  PQ --> DynamicArray
+```
 
 ---
 layout: two-cols-header
@@ -211,7 +232,7 @@ Guidance:
 layout: two-cols-header
 ---
 
-## Aside: Consistent Hashing
+## Advanced: Consistent Hashing
 
 ::left::
 
@@ -431,10 +452,22 @@ Worst case: $\boxed{T(n) = O(\text{height}) = O(\lg n)}$
 </v-clicks>
 
 ---
+
+## Common Questions
+
+- Find min/max, successor/predecessor, floor/ceiling
+- Traversals
+  - in order
+  - pre order
+  - post order
+  - level order
+- Kth smallest item
+
+---
 layout: two-cols-header
 ---
 
-## B Trees
+## Advanced: B Trees
 
 ::left::
 
@@ -531,3 +564,39 @@ e.g. order 5 or 5-ary tree
 </v-clicks>
 </Transform>
 
+---
+
+## Summary
+
+```mermaid
+graph
+  subgraph Lists
+    DynamicArray
+    CircularArray
+    SinglyLinkedList
+    DoublyLinkedList
+  end
+
+  subgraph Queues
+    LIFO
+    FIFO
+    PQ
+  end
+
+  subgraph SetsOrMaps[Sets/Maps]
+    HashSet
+    TreeSet
+  end
+
+  Node
+  SinglyLinkedList --> Node
+  DoublyLinkedList --> Node
+  LIFO --> DynamicArray
+  LIFO --> SinglyLinkedList
+  FIFO --> CircularArray
+  FIFO --> DoublyLinkedList
+  PQ --> DynamicArray
+  HashSet --> DynamicArray
+  HashSet --> SinglyLinkedList
+  TreeSet --> Node
+```
