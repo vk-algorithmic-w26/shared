@@ -85,7 +85,7 @@ Use cases:
 Core operations:
 - `Value put(key, value)`: returns previous value
 - `Value get(key)`
-- `Value remove(key)`: returns whether removed
+- `Value remove(key)`: returns value removed
 
 </v-clicks>
 
@@ -255,7 +255,7 @@ Solution:
 - Hash keys (as usual)
 - But also hash buckets!
 - Choose bucket *closest to the key in hash space*
-- Leads to $1/N$ of the keys rehashing 
+- Leads to $1/\text{num-buckets}$ of the keys rehashing 
 
 <img src="/images/consistent-hashing.excalidraw.svg" />
 

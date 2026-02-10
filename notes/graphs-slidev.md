@@ -145,16 +145,121 @@ graph
     8 --- 3
 ```
 ---
+layout: two-cols-header
+---
 
-## Interface
+## Implementation: Adjacency Set
 
-```java
-interface Graph<V> {
-    void addVertex(V vertex);
-    void addEdge(V v1, V v2);
-    Iterable<V> getVertices();
-    Iterable<V> getNeighbors(V vertex);
-    boolean hasVertex(V vertex);
-    boolean hasEdge(V v1, V v2);
-}
+::left::
+
+- **Map** from vertex to **set** of adjacent vertices
+
+    ```java
+    Map<V, Set<V>> adjacencySet = new HashMap<>();
+    ```
+
+  - Map impl? HashMap (or TreeMap if vertex ordering is significant)
+  - Set impl? HashSet (or TreeSet if vertex ordering is significant)    
+
+- Space complexity: O(|V| + |E|) 
+
+::right::
+
+```mermaid
+graph 
+    A --> C
+    A --> B
+    A --> D
+    B --> D
 ```
+
+```
+A -> {B, C, D}
+B -> {D}
+C -> {}
+D -> {}
+```
+
+---
+
+## Aside
+
+Why does a graph state look different from the state of linked-lists or BSTs?
+
+- Alternative:
+
+    ```java
+    class Node<V> {
+        V name;
+        Set<Node<V>> neighbors;
+    }
+    ```
+
+- No starting vertex, so need a set of all vertices.
+
+    ```java
+    Set<Node<V>> vertices;
+    ```
+
+- This is analogous to using a Set as a Map i.e. the set is keyed on part of the item type with the rest of the item type being the value associated with the key.
+- So simpler to just use a Map with 'V' types from the start
+- The critical factor is that there is **no starting vertex in a graph**
+
+---
+layout: two-cols-header
+---
+
+## Implementation: Adjacency Matrix
+
+::left::
+
+- Associate vertices with integers from 0 to |V| - 1
+- |V| by |V| matrix
+- `matrix[i][j] = 1` if the edge $V_i \rightarrow V_j$ exists (otherwise it's 0)  
+
+- Space complexity: $O(|V|^2)$ 
+  - OK for dense graphs but not for sparse graphs
+  - Most real-world graphs are sparse
+
+::right::
+
+```mermaid
+graph LR
+    A --> C
+    A --> B
+    A --> D
+    B --> D
+```
+
+| | A | B | C | D |
+| --- | --- | --- | --- | --- |
+| A | 0 | 1 | 1 | 1 |
+| B | 0 | 0 | 0 | 1 |
+| C | 0 | 0 | 0 | 0 |
+| D | 0 | 0 | 0 | 0 |
+
+---
+layout: two-cols-header
+---
+
+## Path Finding
+
+::left::
+
+- We know:
+  - What a graph is
+  - How it models many systems in the world, both natural and engineered
+  - How it can be defined as a data type
+- Now how do we make use of the Graph data type to solve useful problems?
+- Most common uses involve finding a path between vertices
+
+::right::
+
+- Examples:
+  - Transportation
+    - What is the shortest route from intersection A to intersection B?
+  - Internet
+    - Which routers form an optimal path from the source to the destination
+  - Social
+    - Degrees of separation: most people are six or fewer social connections away from each other (aka the Kevin Bacon number for actors)
+  - Others?
