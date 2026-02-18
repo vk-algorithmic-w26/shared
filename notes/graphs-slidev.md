@@ -50,6 +50,47 @@ graph
 
 ---
 
+## Today: Graphs
+
+```mermaid
+graph
+  subgraph Lists
+    DynamicArray
+    CircularArray
+    SinglyLinkedList
+    DoublyLinkedList
+  end
+
+  subgraph Queues
+    LIFO
+    FIFO
+    PQ
+  end
+
+  subgraph SetsOrMaps[Sets/Maps]
+    HashSet
+    TreeSet
+  end
+
+  Graphs
+  style Graphs stroke-width:4px
+
+  Node
+  SinglyLinkedList --> Node
+  DoublyLinkedList --> Node
+  LIFO --> DynamicArray
+  LIFO --> SinglyLinkedList
+  FIFO --> CircularArray
+  FIFO --> DoublyLinkedList
+  PQ --> DynamicArray
+  HashSet --> DynamicArray
+  HashSet --> SinglyLinkedList
+  TreeSet --> Node
+  Graphs --> SetsOrMaps
+```
+
+---
+
 ## Structure
 
 <img src="/images/graph.excalidraw.svg" width="70%" />
@@ -100,7 +141,7 @@ graph
 
 ## Semantics
 
-> Pairwise connections between entities
+> Pairwise connections/relationships between entities
 
 | **Graph** | **Vertices** | **Edges** |
 | --- | --- | --- |
@@ -116,46 +157,81 @@ graph
 layout: two-cols-header
 ---
 
-## Related Linked Structures
+## Related Structures: Linked Lists
 
 ::left::
-
-**Linked-list**
-
-- A **directed**, **connected**, **acyclic** graph with each node having at most one outgoing edge and at most one incoming edge
-  - connected: path between every pair of nodes
-  - acyclic: no cycles
 
 ```mermaid
 graph LR
     6 --> 4 --> 1 --> 8
 ```
 
+<Poll 
+  question="How is a linked-list like a graph?"
+  :answers="['It\'s not', 'It\'s similar, but not quite a graph', 'It\'s a graph with some constraints', 'Every graph is a linked list']"
+  :correct="0"
+  displayResults="poll" clearable=True />
+
 ::right::
 
-**Tree**
+<v-clicks>
 
-- An **undirected**, **connected**, **acyclic** graph
+- A **directed**, **connected**, **acyclic** graph the following constraints:
+  - each node has at most one outgoing edge
+  - each node has at most one incoming edge
+- *Connected*: path between every pair of nodes
+- *Acyclic*: no cycles
+
+</v-clicks>
+
+
+
+---
+layout: two-cols-header
+---
+
+## Related Structures: Trees
+
+::left::
 
 ```mermaid
-graph 
+graph
     6 --- 4
     6 --- 1
     6 --- 8
     8 --- 3
 ```
+
+::right::
+
+<Poll 
+  question="How is a linked-list like a graph?"
+  :answers="['It\'s not', 'It\'s similar, but not quite a graph', 'It\'s a graph with some constraints', 'Every graph is a tree']"
+  :correct="0"
+  displayResults="poll" clearable=True />
+
+
+<v-clicks>
+
+- An **undirected**, **connected**, **acyclic** graph (every one of them)
+- Can "hold" any node as the root, and let the rest of the tree hang from it
+
+</v-clicks>
+
+
+
 ---
 layout: two-cols-header
 ---
 
-## Implementation: Adjacency Set
+## Implementation 1: Adjacency Set
 
 ::left::
 
 - **Map** from vertex to **set** of adjacent vertices
 
     ```java
-    Map<V, Set<V>> adjacencySet = new HashMap<>();
+    Map<V, Set<V>> adjacencySet;
     ```
 
   - Map impl? HashMap (or TreeMap if vertex ordering is significant)
@@ -184,7 +260,7 @@ D -> {}
 
 ## Aside
 
-Why does a graph state look different from the state of linked-lists or BSTs?
+Why does a graph representation look different from the representation of related structures like linked-lists and trees (which use nodes)?
 
 - Alternative:
 
@@ -201,7 +277,7 @@ Why does a graph state look different from the state of linked-lists or BSTs?
     Set<Node<V>> vertices;
     ```
 
-- This is analogous to using a Set as a Map i.e. the set is keyed on part of the item type with the rest of the item type being the value associated with the key.
+- This is equivalent to using a Set as a Map i.e. the set is keyed on part of the item type with the rest of the item type being the value associated with the key.
 - So simpler to just use a Map with 'V' types from the start
 - The critical factor is that there is **no starting vertex in a graph**
 
@@ -209,7 +285,7 @@ Why does a graph state look different from the state of linked-lists or BSTs?
 layout: two-cols-header
 ---
 
-## Implementation: Adjacency Matrix
+## Implementation 2: Adjacency Matrix
 
 ::left::
 
@@ -263,3 +339,83 @@ layout: two-cols-header
   - Social
     - Degrees of separation: most people are six or fewer social connections away from each other (aka the Kevin Bacon number for actors)
   - Others?
+
+---
+layout: two-cols-header
+---
+
+## Path Finding Algorithm
+
+::left::
+
+```mermaid
+graph
+  A --- B
+  A --- C
+  A --- D
+  B --- D
+```
+
+- Undirected graph
+- Find shortest path from a source node (e.g. B) to a destination node (e.g. C)
+
+::right::
+
+Strategy: Breadth First Search (BFS) with distance tracking
+
+<Transform :scale=0.7>
+
+- Initialize a map of shortest distances, **destToDist**, to `{B:0}`
+- Enqueue `B` in a FIFO **queue** 
+- While the queue is not empty:
+  - Dequeue the next node: `v`
+  - Set distance `d = 1 + destToDist[v]`
+  - For each node `w` that's a neighbor of `v`:
+    - If `w` is not in `destToDist`:
+      - Put `{w: d}` into `destToDist`
+      - Enqueue `w`
+- return `destToDist[C]` or error if it's not in the map
+
+</Transform>
+
+---
+layout: two-cols-header
+---
+
+## Path Finding Trace
+
+::left::
+
+```mermaid
+graph
+  A --- B
+  A --- C
+  A --- D
+  B --- D
+```
+
+- Undirected graph
+- Find shortest path from a source node (e.g. B) to a destination node (e.g. C)
+
+::right::
+
+<Transform :scale=0.8>
+
+<v-clicks>
+
+| Step | destToDist | queue | 
+| --- | --- | --- |
+| Initialize | {B:0} | [B] |
+| Dequeue B | {B:0} | [] |
+| Process neighbors | {B:0, A:1, D:1} | [A, D] |
+| Dequeue A | {B:0, A:1, D:1} | [D] |
+| Process neighbors | {B:0, A:1, D:1, C:2} | [D, C] |
+| Dequeue D | {B:0, A:1, D:1, C:2} | [C] |
+| Process neighbors | {B:0, A:1, D:1, C:2} | [C] |
+| Dequeue C | {B:0, A:1, D:1, C:2} | [] |
+| Process neighbors | {B:0, A:1, D:1, C:2} | [] |
+
+</v-clicks>
+
+</Transform>
+
