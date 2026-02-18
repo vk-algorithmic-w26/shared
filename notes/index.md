@@ -6,8 +6,8 @@
 - [Techniques](techniques-slidev.pdf)
 - [Queues](queues-slidev.pdf) (LIFO, FIFO, Priority)
 - [Sets & Maps](sets-maps-slidev.pdf) (Hash, BST)
+- [Graphs](./graphs-slidev.pdf)
 - Sorting & Searching
-- Graphs
 - Math, Logic, Bit Manipulation
 - Miscellaneous Topics (Tries, Union-find)
 - Advanced Topics (graph-algos, balanced trees, hash collisions)

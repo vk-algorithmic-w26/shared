@@ -318,104 +318,374 @@ graph LR
 layout: two-cols-header
 ---
 
-## Path Finding
+## Graph Traversal: BFS
 
 ::left::
 
-- We know:
-  - What a graph is
-  - How it models many systems in the world, both natural and engineered
-  - How it can be defined as a data type
-- Now how do we make use of the Graph data type to solve useful problems?
-- Most common uses involve finding a path between vertices
+- **Breadth First Search**
+- Explore all neighbors first
+- Then explore all the unexplored neighbors of each neighbor
+- And so on
+- The search fans out breadth-wise
+- Need a `visiting` and a `visited` set
+  - Though can get way with just one of them in BFS
 
 ::right::
 
-- Examples:
-  - Transportation
-    - What is the shortest route from intersection A to intersection B?
-  - Internet
-    - Which routers form an optimal path from the source to the destination
-  - Social
-    - Degrees of separation: most people are six or fewer social connections away from each other (aka the Kevin Bacon number for actors)
-  - Others?
+```java
+void BFS(Vertex src, Consumer<Vertex> visitor) {
+  Set<Vertex> visiting = new HashSet<>();
+  Set<Vertex> visited = new HashSet<>();
+  Queue<Vertex> queue = new Queue<>();
+  queue.enqueue(src);
+  visiting.add(src);
+
+  while (!queue.isEmpty()) {
+    Vertex v = queue.dequeue();
+    visitor.accept(v);
+    visiting.remove(v); visited.add(v);
+    for (Vertex w : v.getNeighbors()) {
+      if (!visiting.contains(w) && !visited.contains(w)) {
+        queue.enqueue(w);
+        visiting.add(w);
+      }
+    }
+  }
+}
+```
 
 ---
 layout: two-cols-header
 ---
 
-## Path Finding Algorithm
+## Graph Traversal: BFS Trace 1
 
 ::left::
 
 ```mermaid
 graph
-  A --- B
+  style B stroke-width:4px
   A --- C
+  A --- B
   A --- D
   B --- D
 ```
 
-- Undirected graph
-- Find shortest path from a source node (e.g. B) to a destination node (e.g. C)
-
 ::right::
 
-Strategy: Breadth First Search (BFS) with distance tracking
+`BFS(B, visitor)`
 
-<Transform :scale=0.7>
+| Step | queue | visiting | visited |
+| --- | --- | --- | --- |
+| Initial | [B] | {B} | {} |
+| Iteration 1 dequeue | [] | {} | {B} |
+| Iteration 1 neighbors | [A, D] | {A, D} | {B} |
 
-- Initialize a map of shortest distances, **destToDist**, to `{B:0}`
-- Enqueue `B` in a FIFO **queue** 
-- While the queue is not empty:
-  - Dequeue the next node: `v`
-  - Set distance `d = 1 + destToDist[v]`
-  - For each node `w` that's a neighbor of `v`:
-    - If `w` is not in `destToDist`:
-      - Put `{w: d}` into `destToDist`
-      - Enqueue `w`
-- return `destToDist[C]` or error if it's not in the map
-
-</Transform>
 
 ---
 layout: two-cols-header
 ---
 
-## Path Finding Trace
+## Graph Traversal: BFS Trace 2
 
 ::left::
 
 ```mermaid
 graph
-  A --- B
+  style B stroke-width:4px
+  style A stroke-width:4px
   A --- C
+  A --- B
   A --- D
   B --- D
 ```
 
-- Undirected graph
-- Find shortest path from a source node (e.g. B) to a destination node (e.g. C)
+::right::
+
+`BFS(B, visitor)`
+
+| Step | queue | visiting | visited |
+| --- | --- | --- | --- |
+| Initial | [B] | {B} | {} |
+| Iteration 1 dequeue | [] | {} | {B} |
+| Iteration 1 neighbors | [A, D] | {A, D} | {B} |
+| Iteration 2 dequeue | [D] | {D} | {B, A} |
+| Iteration 2 neighbors | [D, C] | {D, C} | {B, A} |
+
+---
+layout: two-cols-header
+---
+
+## Graph Traversal: BFS Trace 3
+
+::left::
+
+```mermaid
+graph
+  style B stroke-width:4px
+  style A stroke-width:4px
+  style D stroke-width:4px
+  A --- C
+  A --- B
+  A --- D
+  B --- D
+```
 
 ::right::
 
-<Transform :scale=0.8>
+`BFS(B, visitor)`
 
-<v-clicks>
+| Step | queue | visiting | visited |
+| --- | --- | --- | --- |
+| ... | ... | ... | ... |
+| Iteration 2 dequeue | [D] | {D} | {B, A} |
+| Iteration 2 neighbors | [D, C] | {D, C} | {B, A} |
+| Iteration 3 dequeue | [C] | {C} | {B, A, D} |
+| Iteration 3 neighbors | [C] | {C} | {B, A, D} |
 
-| Step | destToDist | queue | 
-| --- | --- | --- |
-| Initialize | {B:0} | [B] |
-| Dequeue B | {B:0} | [] |
-| Process neighbors | {B:0, A:1, D:1} | [A, D] |
-| Dequeue A | {B:0, A:1, D:1} | [D] |
-| Process neighbors | {B:0, A:1, D:1, C:2} | [D, C] |
-| Dequeue D | {B:0, A:1, D:1, C:2} | [C] |
-| Process neighbors | {B:0, A:1, D:1, C:2} | [C] |
-| Dequeue C | {B:0, A:1, D:1, C:2} | [] |
-| Process neighbors | {B:0, A:1, D:1, C:2} | [] |
+---
+layout: two-cols-header
+---
 
-</v-clicks>
+## Graph Traversal: BFS Trace 4
 
-</Transform>
+::left::
 
+```mermaid
+graph
+  style B stroke-width:4px
+  style A stroke-width:4px
+  style D stroke-width:4px
+  style C stroke-width:4px
+  A --- C
+  A --- B
+  A --- D
+  B --- D
+```
+
+::right::
+
+`BFS(B, visitor)`
+
+| Step | queue | visiting | visited |
+| --- | --- | --- | --- |
+| ... | ... | ... | ... |
+| Iteration 3 dequeue | [C] | {C} | {B, A, D} |
+| Iteration 3 neighbors | [C] | {C} | {B, A, D} |
+| Iteration 4 dequeue | [] | {} | {B, A, D, C} |
+| Iteration 4 neighbors | [] | {} | {B, A, D, C} |
+| Done | | | |
+
+---
+
+## BFS Uses
+
+- Shortest path between two nodes in an unweighted graph
+- Finding connected nodes
+
+---
+layout: two-cols-header
+---
+
+## Graph Traversal: DFS
+
+::left::
+
+- **Depth First Search**
+- Explore first neighbor, then its first neighbor and so on
+- The search progresses depth-wise
+- Need a `visiting` and a `visited` set
+
+::right::
+
+```java
+void DFS(Vertex src, Consumer<Vertex> visitor) {
+  Set<Vertex> visiting = new HashSet<>();
+  Set<Vertex> visited = new HashSet<>();
+  Stack<Vertex> stack = new Stack<>();
+  stack.push(src);
+  visiting.add(src);
+
+  while (!stack.isEmpty()) {
+    Vertex v = stack.pop();
+    visitor.accept(v);
+    visiting.remove(v); visited.add(v);
+    for (Vertex w : v.getNeighbors()) {
+      if (!visiting.contains(w) && !visited.contains(w)) {
+        stack.push(w);
+        visiting.add(w);
+      }
+    }
+  }
+}
+```
+
+---
+layout: two-cols-header
+---
+
+## Graph Traversal: DFS Trace 1
+
+::left::
+
+```mermaid
+graph
+  style B stroke-width:4px
+  A --- C
+  A --- B
+  A --- D
+  B --- D
+```
+
+::right::
+
+`BFS(B, visitor)`
+
+| Step | stack | visiting | visited |
+| --- | --- | --- | --- |
+| Initial | [B] | {B} | {} |
+| Iteration 1 pop | [] | {} | {B} |
+| Iteration 1 neighbors | [D, A] | {D, A} | {B} |
+
+
+---
+layout: two-cols-header
+---
+
+## Graph Traversal: DFS Trace 2
+
+::left::
+
+```mermaid
+graph
+  style B stroke-width:4px
+  style A stroke-width:4px
+  A --- C
+  A --- B
+  A --- D
+  B --- D
+```
+
+::right::
+
+`BFS(B, visitor)`
+
+| Step | queue | visiting | visited |
+| --- | --- | --- | --- |
+| Initial | [B] | {B} | {} |
+| Iteration 1 pop | [] | {} | {B} |
+| Iteration 1 neighbors | [D, A] | {D, A} | {B} |
+| Iteration 2 pop | [D] | {D} | {B, A} |
+| Iteration 2 neighbors | [D, C] | {D, C} | {B, A} |
+
+---
+layout: two-cols-header
+---
+
+## Graph Traversal: DFS Trace 3
+
+::left::
+
+```mermaid
+graph
+  style B stroke-width:4px
+  style A stroke-width:4px
+  style C stroke-width:4px
+  A --- C
+  A --- B
+  A --- D
+  B --- D
+```
+
+::right::
+
+`BFS(B, visitor)`
+
+| Step | queue | visiting | visited |
+| --- | --- | --- | --- |
+| ... | ... | ... | ... |
+| Iteration 2 pop | [D] | {D} | {B, A} |
+| Iteration 2 neighbors | [D, C] | {D, C} | {B, A} |
+| Iteration 3 pop | [D] | {D} | {B, A, C} |
+| Iteration 3 neighbors | [D] | {D} | {B, A, C} |
+
+---
+layout: two-cols-header
+---
+
+## Graph Traversal: DFS Trace 4
+
+::left::
+
+```mermaid
+graph
+  style B stroke-width:4px
+  style A stroke-width:4px
+  style C stroke-width:4px
+  style D stroke-width:4px
+  A --- C
+  A --- B
+  A --- D
+  B --- D
+```
+
+::right::
+
+`BFS(B, visitor)`
+
+| Step | queue | visiting | visited |
+| --- | --- | --- | --- |
+| ... | ... | ... | ... |
+| Iteration 3 pop | [D] | {D} | {B, A, C} |
+| Iteration 3 neighbors | [D] | {D} | {B, A, C} |
+| Iteration 4 pop | [] | {} | {B, A, C, D} |
+| Iteration 4 neighbors | [] | {} | {B, A, C, D} |
+| Done | | | |
+
+---
+
+## DFS Uses
+
+- Cycle detection
+- Finding connected nodes
+
+---
+layout: two-cols-header
+---
+
+## Common Graph Algorithms
+
+::left::
+
+- Traversal
+  - BFS
+  - DFS
+- Shortest Path
+  - Dijstra: weighted graphs with non-negative weights
+  - Bellman-Ford: handles negative weights
+- Connectivity
+  - Union-Find (Disjoint Set)
+
+::right::
+
+- Trees & Spanning
+  - Kruskal: minimum spanning tree using Union-Find
+- Ordering
+  - Topological Sort: linear ordering of nodes in a DAG (directed acyclic graph)
+
+---
+layout: two-cols-header
+---
+
+## Common Graph Interview Questions
+
+| **Problem Type** | **Underlying Algorithm** |
+| --- | --- |
+| "Can you reach city B from city A?" | BFS or DFS |
+| "Find shortest path between two nodes" | BFS (unweighted) or Dijkstra |
+| "Detect a cycle in dependencies" | DFS with visited/in-progress state |
+| "Task scheduling with prerequisites" | Topological sort |
+| "Minimum cost to connect all nodes" | Kruskal's |
+| "Find all paths between two nodes" | DFS with backtracking | 
+| "Clone a graph" | BFS with HashMap from node to clone-node |
+| "Word ladder / transformation" | BFS on implicit graph |
