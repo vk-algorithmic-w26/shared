@@ -170,6 +170,110 @@ layout: section
 ## $O(n \lg n)$ Sorting
 
 ---
+layout: two-cols-header
+---
+
+## Quicksort
+
+::left::
+
+- Divide-and-conquer algorithm
+  - Pick a pivot item
+  - Partition: move smaller items to the left of the pivot and larger items to the right of the pivot
+    - Pivot is in its final position
+  - Recursively quicksort each side
+
+<Transform :scale=0.8>
+
+- Average case
+  - $T(n) = 2 T(n/2) + O(n)$
+    
+  $\implies T(n) = O(n \lg n)$
+- Worst case (pivot is smallest/largest)
+  - $T(n) = T(n - 1) + O(1)$
+
+  $\implies T(n) = O(n^2)$
+
+</Transform>
+
+::right::
+
+- Pivot selection strategy
+  - Last item: bad
+  - Random item: good
+  - Median of three: good
+  - Median of medians: mostly theoretical
+
+
+---
+layout: two-cols-header
+---
+
+## More Quicksort
+
+::left::
+
+e.g. $[6, 3, 8, 1, 5]$
+
+1. pivot = 5 (swap pivot into last pos)
+2. partition:
+
+   - $[\underset{\underset{l}{\uparrow}}{6}, 3, 8, \underset{\underset{r}{\uparrow}}{1}, 5]$
+   - $[1, \underset{\underset{r}{\uparrow}}{3}, \underset{\underset{l}{\uparrow}}{8}, 6, 5]$
+   - $[1, 3, \boxed{5}, 8, 6]$
+
+3. Recurse on $[1,3]$ and $[8, 6]$
+
+::right::
+
+```java
+void quicksort(int[] arr, int lo, int hi) {
+    if (lo >= hi) return;
+    int p = partition(arr, lo, hi);
+    quicksort(arr, lo, p - 1);
+    quicksort(arr, p + 1, hi);
+}
+
+/** Picks a pivot, partitions around it, and returns index of pivot. */
+int partition(int[] arr, int lo, int hi) {
+  ...
+}
+
+// call with:
+quicksort(arr, 0, arr.length - 1);
+```
+
+---
+layout: two-cols-header
+---
+
+## Merge Sort
+
+::left::
+
+- Divide-and-conquer algorithm
+  - Split input into two halves
+  - Recursively merge-sort each half
+  - Merge the two sorted sublists
+- $T(n) = 2 T(n/2) + O(n)$ 
+  
+  $\implies T(n) = O(n \lg n)$
+
+- $O(n)$ space problem
+  - Merging requires a temporary buffer to hold the merged results
+
+::right::
+
+- Better than quicksort
+  - $O(n \lg n)$ worst case guarantee
+  - Stable (equal items maintain their original relative order)
+- Worse than quicksort
+  - $O(n)$ space vs $O(\lg n)$ recursion stack for quicksort
+  - Quicksort is cache-efficient making it faster in practice
+
+
+
+---
 layout: section
 ---
 
