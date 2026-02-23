@@ -278,3 +278,61 @@ layout: section
 ---
 
 ## $O(n)$ Sorting
+
+---
+layout: two-cols-header
+---
+
+## Counting Sort
+
+::left::
+
+- Constraint
+  - All values within a range $[0, k]$
+- Strategy
+  - Allocate a count array of size $k + 1$
+  - Tally up occurrences
+  - Reconstruct sorted list from tallies
+- Performance
+  - Time: $O(n + k)$
+  - Space: $O(k)$
+- Best used when $k$ is small compared to $n$
+
+::right::
+
+- Input: `[4, 2, 2, 8, 3, 3, 1]`, Range: `0 to 8`
+- Tally:
+  $[\underset{0}{0}, \underset{1}{1}, \underset{2}{2}, \underset{3}{2}, \underset{4}{1}, \underset{5}{0}, \underset{6}{0}, \underset{7}{0}, \underset{8}{1}]$
+- Reconstruct:
+  - one 1, two 2, two 3, one 4, one 8
+  - $[1, 2, 2, 3, 3, 4, 8]$
+
+layout: two-cols-header
+---
+layout: two-cols-header
+---
+
+## Radix Sort
+
+::left::
+
+- Constraint
+  - All values within a fixed number of digits $d$
+- Strategy
+  - Sort based on least significant digit, using a stable sort
+    - e.g. stable variant of counting sort
+  - Then repeat with the next digit
+- Performance
+  - Time: $O(d \times n) = O(n)$
+  - Space: $O(n)$
+- Best used when $d$ is small compared to $n$
+
+::right::
+
+- Input: $[170, 45, 75, 90, 802, 24, 2, 66]$
+- Ones digit
+  -  $[170, 90, 802, 2, 24, 45, 75, 66]$
+- Tens digit
+  - $[802, 2, 24, 45, 66, 170, 75, 90]$
+- Hundreds digit
+  - $[2, 24, 45, 66, 75, 90, 170, 802]$
