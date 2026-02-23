@@ -1,0 +1,10 @@
+{
+  "name": "slidev-notes",
+  "private": true,
+  "dependencies": {
+    "@slidev/cli": "^52.11.3",
+    "slidev-theme-neversink": "^0.4.1",
+    "slidev-component-poll": "^3.0.0",
+    "playwright-chromium": "^1.58.2"
+  }
+}
