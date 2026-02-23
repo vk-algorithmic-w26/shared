@@ -539,7 +539,7 @@ graph
 
 ::right::
 
-`BFS(B, visitor)`
+`DFS(B, visitor)`
 
 | Step | stack | visiting | visited |
 | --- | --- | --- | --- |
@@ -568,7 +568,7 @@ graph
 
 ::right::
 
-`BFS(B, visitor)`
+`DFS(B, visitor)`
 
 | Step | queue | visiting | visited |
 | --- | --- | --- | --- |
@@ -599,7 +599,7 @@ graph
 
 ::right::
 
-`BFS(B, visitor)`
+`DFS(B, visitor)`
 
 | Step | queue | visiting | visited |
 | --- | --- | --- | --- |
@@ -631,7 +631,7 @@ graph
 
 ::right::
 
-`BFS(B, visitor)`
+`DFS(B, visitor)`
 
 | Step | queue | visiting | visited |
 | --- | --- | --- | --- |
@@ -661,7 +661,7 @@ layout: two-cols-header
   - BFS
   - DFS
 - Shortest Path
-  - Dijstra: weighted graphs with non-negative weights
+  - Dijkstra: weighted graphs with non-negative weights
   - Bellman-Ford: handles negative weights
 - Connectivity
   - Union-Find (Disjoint Set)
