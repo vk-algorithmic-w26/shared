@@ -1,0 +1,176 @@
+---
+theme: neversink
+neversink_slug: 'Vishesh Khemani'
+addons:
+  - slidev-component-poll
+pollSettings:
+  anonymous: true
+drawings:
+  presenterOnly: true
+---
+
+#  Sorting
+
+---
+layout: two-cols-header
+---
+
+## Overview
+
+> Sorting is the rearranging of a list of items into an ascending order based on a specified comparison of items in the list
+
+::left::
+
+Example:
+- Unsorted list of strings: 
+
+  `["to", "be", "or", "not", "to", "be"]`
+- Sorted list of strings based on lexicographical comparison:
+
+  `["be", "be", "not", "or", "to", "to"]`
+
+::right::
+
+Why is sorting important?
+1. Users expect it for convenience
+   - e.g. emails sorted in reverse chronological order
+   - e.g. contacts sorted alphabetically
+2. Sorted lists can facilitate faster algorithms for certain problems
+
+---
+layout: two-cols-header
+---
+
+## Sorting Algorithms
+
+::left::
+
+- Based on comparing items
+  - $O(n^2)$
+     - **Insertion Sort**
+     - Others (Bubble Sort, Selection Sort, ...)
+  - $O(n \lg n)$
+     - **Quicksort**
+     - **Merge Sort**
+     - Others (Heap Sort, Timesort, Introsort, ...)
+
+::right::
+
+- Based on item structure: $O(n)$
+  - **Counting Sort**
+  - Others (Radix Sort, Bucket Sort, ...)
+---
+layout: section
+---
+
+## $O(n^2)$ Sorting
+
+---
+layout: two-cols-header
+---
+
+## Insertion Sort
+
+::left::
+
+- Analogy: in a game of cards how you typically sort the cards in your hand
+![alt text](/images/card-sort.excalidraw.png)
+::right::
+
+```java
+<T> void insertionSort(ArrayListList<T> list, Comparator<T> comparator) {
+  for (int i = 1; i < list.size(); i++) {
+    // Place [i] into [0]...[i-1]
+    T itemToInsert = list.getElement(i);
+    for (int j = i - 1; j >= 0; j--) {
+        // Compare with next largest sorted item.
+        T sortedItem = list.getElement(j);
+        if (comparator.compare(sortedItem, itemToInsert) <= 0) {
+            // The itemToInsert is in its correct place.
+            break;
+        }
+
+        // Swap.
+        list.setElement(j + 1, sortedItem);
+        list.setElement(j, itemToInsert);
+    }
+  }
+}
+```
+
+- Can also implement for sequentially accessed linked-lists
+- Faster than "faster" algorithms for small n (< 10)
+
+---
+
+## Insertion Sort Performance
+
+- Best case: sorting an already sorted list
+  - The inner loop will terminate on the first comparison
+  - $O(n)$
+- Worst case: sorting a reverse-sorted list
+  - The inner loop will terminate on the last comparison
+  - $1 + 2 + 3 + ... + (n-1) = \frac{n(n-1)}{2} \rightarrow O(n^2)$
+- Average case: sorting a random list
+  - The while loop will terminate after half the elements
+  - $\frac{1}{2} (1 + 2 + 3 + ... + (n-1)) = \frac{n(n-1)}{4} \rightarrow O(n^2)$
+
+---
+layout: two-cols-header
+---
+
+## Bubble Sort
+
+- Compare and swap adjacent items until the largest bubbles to the right
+- Repeat for the remaining items
+
+e.g. $[6, 3, 8, 1, 5]$
+
+<hr>
+
+::left::
+
+- Pass 1
+  - $[\underbrace{6, 3}, 8, 1, 5]$
+  - $[3, \underbrace{6, 8}, 1, 5]$
+  - $[3, 6, \underbrace{8, 1}, 5]$
+  - $[3, 6, 1, \underbrace{8, 5}]$
+  - $[3, 6, 1, 5, \boxed{8}]$
+
+::right::
+- Pass 2
+  - $[\underbrace{3, 6}, 1, 5, \boxed{8}]$
+  - $[3, \underbrace{6, 1}, 5, \boxed{8}]$
+  - $[3, 1, \underbrace{6, 5}, \boxed{8}]$
+  - $[3, 1, 5, \boxed{6}, \boxed{8}]$
+- And so on
+---
+
+## Selection Sort
+
+- Find min starting at index 0 and swap with index 0
+- Find min starting at index 1 and swap with index 1
+- And so on
+
+e.g. $[6, 3, 8, 1, 5]$
+
+<hr>
+<br>
+
+1. $[\boxed{1}, 3, 8, \underline{6}, 5]$
+2. $[\boxed{1}, \boxed{3}, 8, 6, 5]$
+3. $[\boxed{1}, \boxed{3}, \boxed{5}, 6, \underline{8}]$
+4. $[\boxed{1}, \boxed{3}, \boxed{5}, \boxed{6}, 8]$
+5. $[\boxed{1}, \boxed{3}, \boxed{5}, \boxed{6}, \boxed{8}]$
+
+---
+layout: section
+---
+
+## $O(n \lg n)$ Sorting
+
+---
+layout: section
+---
+
+## $O(n)$ Sorting
