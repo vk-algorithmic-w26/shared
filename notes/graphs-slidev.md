@@ -7,6 +7,7 @@ pollSettings:
   anonymous: true
 drawings:
   presenterOnly: true
+  syncAll: false
 ---
 
 #  Graphs
