@@ -36,6 +36,17 @@ Why is sorting important?
    - e.g. emails sorted in reverse chronological order
    - e.g. contacts sorted alphabetically
 2. Sorted lists can facilitate faster algorithms for certain problems
+   - e.g. search
+
+---
+layout: two-cols-header
+---
+
+## Binary Search
+
+::left::
+
+![alt text](/images/binary-search.excalidraw.png)
 
 ---
 layout: two-cols-header
@@ -336,3 +347,26 @@ layout: two-cols-header
   - $[802, 2, 24, 45, 66, 170, 75, 90]$
 - Hundreds digit
   - $[2, 24, 45, 66, 75, 90, 170, 802]$
+
+---
+layout: two-cols-header
+---
+
+## Sort Summary
+
+::left::
+
+- Based on comparing items
+  - $O(n^2)$
+     - **Insertion Sort**
+     - Others (Bubble Sort, Selection Sort, ...)
+  - $O(n \lg n)$
+     - **Quicksort**
+     - **Merge Sort**
+     - Others (Heap Sort, Timesort, Introsort, ...)
+
+::right::
+
+- Based on item structure: $O(n)$
+  - **Counting Sort**
+  - Others (Radix Sort, Bucket Sort, ...)
