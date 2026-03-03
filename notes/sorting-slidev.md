@@ -63,13 +63,14 @@ layout: two-cols-header
   - $O(n \lg n)$
      - **Quicksort**
      - **Merge Sort**
-     - Others (Heap Sort, Timesort, Introsort, ...)
+     - Others (Heap Sort, Timsort, Introsort, ...)
 
 ::right::
 
 - Based on item structure: $O(n)$
   - **Counting Sort**
   - Others (Radix Sort, Bucket Sort, ...)
+
 ---
 layout: section
 ---
@@ -89,7 +90,7 @@ layout: two-cols-header
 ::right::
 
 ```java
-<T> void insertionSort(ArrayListList<T> list, Comparator<T> comparator) {
+<T> void insertionSort(ArrayList<T> list, Comparator<T> comparator) {
   for (int i = 1; i < list.size(); i++) {
     // Place [i] into [0]...[i-1]
     T itemToInsert = list.getElement(i);
@@ -201,7 +202,7 @@ layout: two-cols-header
     
   $\implies T(n) = O(n \lg n)$
 - Worst case (pivot is smallest/largest)
-  - $T(n) = T(n - 1) + O(1)$
+  - $T(n) = T(n - 1) + O(n)$
 
   $\implies T(n) = O(n^2)$
 
@@ -214,7 +215,6 @@ layout: two-cols-header
   - Random item: good
   - Median of three: good
   - Median of medians: mostly theoretical
-
 
 ---
 layout: two-cols-header
@@ -318,7 +318,6 @@ layout: two-cols-header
   - one 1, two 2, two 3, one 4, one 8
   - $[1, 2, 2, 3, 3, 4, 8]$
 
-layout: two-cols-header
 ---
 layout: two-cols-header
 ---
@@ -363,7 +362,7 @@ layout: two-cols-header
   - $O(n \lg n)$
      - **Quicksort**
      - **Merge Sort**
-     - Others (Heap Sort, Timesort, Introsort, ...)
+     - Others (Heap Sort, Timsort, Introsort, ...)
 
 ::right::
 
