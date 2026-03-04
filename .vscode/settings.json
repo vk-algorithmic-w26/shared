@@ -1,4 +1,9 @@
 {
+    "cSpell.words": [
+        "trie",
+        "tries",
+        "unmark"
+    ],
     "markdown.styles": [
         "notes/styles/mystyle.css"
     ],
@@ -8,6 +13,7 @@
         "notes/sets-maps-slidev.md",
         "notes/graphs-slidev.md",
         "notes/sorting.md",
-        "notes/sorting-slidev.md"
+        "notes/sorting-slidev.md",
+        "notes/tries-slidev.md"
     ]
 }

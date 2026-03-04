@@ -1,4 +1,4 @@
-name: Export Slidev to PDF
+name: Export Slidev to PPTX
 
 on:
   push:
@@ -32,7 +32,7 @@ jobs:
         working-directory: notes
         run: sudo npx playwright install-deps chromium
 
-      - name: Export changed slidev files to PDF
+      - name: Export changed slidev files to PPTX
         working-directory: notes
         run: |
           BEFORE="${{ github.event.before }}"
@@ -51,15 +51,15 @@ jobs:
 
           for file in "${FILES[@]}"; do
             [ -f "$file" ] || continue
-            output="${file%.md}.pdf"
+            output="${file%.md}.pptx"
             echo "Exporting $file -> $output"
-            npx slidev export "$file" --output "$output" --format pdf --timeout 60000
+            npx slidev export "$file" --output "$output" --format pptx --timeout 60000
           done
 
-      - name: Commit and push PDFs
+      - name: Commit and push PPTXs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add notes/*-slidev.pdf
-          git diff --staged --quiet || git commit -m "chore: auto-export slidev PDFs [skip ci]"
+          git add notes/*-slidev.pptx
+          git diff --staged --quiet || git commit -m "chore: auto-export slidev PPTXs [skip ci]"
           git push

@@ -8,7 +8,8 @@
 - [Sets & Maps](sets-maps-slidev.pdf) (Hash, BST)
 - [Graphs](./graphs-slidev.pdf)
 - [Sorting & Searching](./sorting-slidev.pdf)
+- [Tries](./tries-slidev.pptx)
 - Math, Logic, Bit Manipulation
-- Miscellaneous Topics (Tries, Union-find)
+- Miscellaneous Topics (Union-find)
 - Advanced Topics (graph-algos, balanced trees, hash collisions)
 
