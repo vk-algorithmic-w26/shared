@@ -10,7 +10,7 @@
 - [Sorting & Searching](./sorting-slidev.pdf)
 - [Tries](./tries-slidev.pptx)
 - [Bits](./bits-slidev.pptx)
-- Math, Logic
+- [Useful Math](./math-slidev.pptx)
 - Miscellaneous Topics (Union-find)
 - Advanced Topics (graph-algos, balanced trees, hash collisions)
 
