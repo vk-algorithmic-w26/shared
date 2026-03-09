@@ -16,8 +16,12 @@ hideInToc: true
 
 ## Topics
 
+<Transform :scale=0.8>
+
 <br>
 <Toc minDepth=2 maxDepth=2 />
+
+</Transform>
 
 ---
 layout: section
@@ -88,6 +92,7 @@ layout: section
 ### What is Big O?
 
 - Describes the **order of growth** of runtime as a function of problem size $n$
+  - $O(f(n))$
 - Simplification rules:
   1. Keep only the **leading term**: $n^2 + 2n + 3 \rightarrow n^2$
   2. Drop coefficients: $6n^2 \rightarrow n^2$
@@ -100,10 +105,10 @@ $$
 
 ### Common Big Os
 
-| $O$ | Name | Doubling ratio | Example |
+|  | Name | Doubling ratio | Example |
 | --- | ---- | -------------- | ------- |
 | $O(1)$ | constant | 1 | print "Hello" |
-| $O(\log n)$ | logarithmic | 1 | binary search |
+| $O(\log n)$ | logarithmic | ~1 | binary search |
 | $O(n)$ | linear | 2 | single loop |
 | $O(n \log n)$ | linearithmic | ~2 | mergesort |
 | $O(n^2)$ | quadratic | 4 | insertion sort |
@@ -137,7 +142,7 @@ $$
 **Amortized cost** — average cost per operation over a *sequence* of operations
 
 - Dynamic array doubling: each resize copies $O(n)$, but amortized insertion is $O(1)$
-- Additive growth (+k) gives amortized $O(n)$ — much worse!
+- Additive growth (+k) gives amortized $O(n)$ — bad!
 
 ---
 layout: section
@@ -257,6 +262,173 @@ layout: section
 | Ordered iteration | ✗ | ✓ |
 
 **Classic problems:** two sum, contains duplicate, anagrams (frequency counting)
+
+---
+layout: section
+---
+
+## Tries
+
+---
+layout: two-cols-header
+---
+
+### BST vs Trie
+
+::left::
+
+- Binary tree
+- Stores keys that are comparable
+- Constraint: left-subtree < node < right-subtree
+- Each node stores a key
+
+<Transform :scale=0.7>
+
+```mermaid
+graph TD
+    car --- cap
+    car --- cat
+    cap --- can
+    cap --- r1
+    cat --- cart
+    cat --- con
+    style r1 fill:none,stroke:none,color:transparent
+    linkStyle 3 stroke:none
+```
+
+</Transform>
+
+::right::
+
+- Order |alphabet| tree
+- Stores keys that are strings over an alphabet
+- Constraint: child $i$ iff key with next letter $i$
+- Each node stores whether path to it is a key
+
+<Transform :scale=0.6>
+
+```mermaid
+graph TD
+    root --- c_["c"] --- a_["a"] --- n_["n"]
+    a_ --- p_["p"]
+    a_ --- r_["r"] --- t_cart["t"]
+    a_ --- t_["t"]
+    c_ --- o_["o"] --- n_con["n"]
+
+    style n_ fill:#ff0,stroke:#333,stroke-width:3px
+    style p_ fill:#ff0,stroke:#333,stroke-width:3px
+    style r_ fill:#ff0,stroke:#333,stroke-width:3px
+    style t_cart fill:#ff0,stroke:#333,stroke-width:3px
+    style t_ fill:#ff0,stroke:#333,stroke-width:3px
+    style n_con fill:#ff0,stroke:#333,stroke-width:3px
+```
+
+</Transform>
+
+---
+layout: two-cols-header
+---
+
+### Trie Node
+
+e.g. for the alphabet {a, b, ..., z}
+
+::left::
+
+```java
+class Node {
+    Node[] children = new Node[26];
+    boolean isEnd;
+}
+```
+
+::right::
+
+```mermaid
+graph TD
+    node["isEnd: bool"]
+    node -- a --> ca["..."]
+    node -- b --> cb[null]
+    node -- "..." --> etc["..."]
+    node -- z --> cz[null]
+
+    style cb fill:none,stroke:#999,color:#999
+    style cz fill:none,stroke:#999,color:#999
+```
+
+---
+layout: two-cols-header
+---
+
+### Trie Insert / Find / Delete
+
+::left::
+
+```java
+void insert(Node root, String word) {
+    Node cur = root;
+    for (char c : word.toCharArray()) {
+        int i = c - 'a';
+        if (cur.children[i] == null)
+            cur.children[i] = new Node();
+        cur = cur.children[i];
+    }
+    cur.isEnd = true;
+}
+
+boolean find(Node root, String word) {
+    Node cur = root;
+    for (char c : word.toCharArray()) {
+        int i = c - 'a';
+        if (cur.children[i] == null)
+            return false;
+        cur = cur.children[i];
+    }
+    return cur.isEnd;
+}
+```
+
+::right::
+
+```java
+// Returns true if node can be pruned
+boolean delete(Node node, String word, int d) {
+    if (node == null) return false;
+    if (d == word.length()) {
+        if (!node.isEnd) return false;
+        node.isEnd = false;
+        return isEmpty(node);
+    }
+    int i = word.charAt(d) - 'a';
+    if (!delete(node.children[i], word, d + 1))
+        return false;
+    node.children[i] = null;
+    return !node.isEnd && isEmpty(node);
+}
+```
+
+- If the node is a leaf → prune it
+- If the node is shared → only unmark `isEnd`
+
+---
+
+### Trie Complexity
+
+| Operation | Time | Notes |
+|-----------|------|-------|
+| `insert(word)` | $O(k)$ | $k$ = word length |
+| `find(word)` | $O(k)$ | |
+| `delete(word)` | $O(k)$ | |
+| `startsWith(prefix)` | $O(k)$ | $k$ = prefix length |
+
+| | Space |
+|--|--|
+| Trie | $O(n \cdot k)$ worst case, less with shared prefixes |
+| Node | $O(\|\Sigma\|)$ per node, $\|\Sigma\|$ = alphabet size |
+
+> All operations are **independent of $n$** — only depend on the length of the query string
+
+**Classic problems:** auto-complete, spell-checker, find valid words in a letter grid
 
 ---
 layout: section
@@ -436,8 +608,180 @@ Typical recurrence: $T(n) = 2 \times T(n/2) + n = O(n \lg n)$
 | Quickselect (kth smallest) | $T(n/2) + n$ | $O(n)$ |
 
 ---
+layout: section
+---
 
-## Full Summary
+## Bits
+
+---
+layout: two-cols-header
+---
+
+### Data Representation
+
+::left::
+
+- All data types are represented as bits
+
+Java:
+
+<Transform :scale="0.7">
+
+| Type | Bits | Range |
+|------|------|-------|
+| `byte` | 8 | -128 to 127 |
+| `short` | 16 | -32,768 to 32,767 |
+| `int` | 32 | $-2^{31}$ to $2^{31}-1$ |
+| `long` | 64 | $-2^{63}$ to $2^{63}-1$ |
+| `float` | 32 | IEEE 754 |
+| `double` | 64 | IEEE 754 |
+| `char` | 16 | 0 to 65,535 (unsigned) |
+| `boolean` | JVM-defined | `true`/`false` |
+
+</Transform>
+
+::right::
+
+- 32-bit `float`: `[1 sign][8 exponent][23 mantissa]`
+  - $(-1)^{\text{sign}} \times 1.\text{mantissa} \times 2^{\text{exp} - 127}$
+- Integers use **two's complement**:
+  - negate: flip all bits, add 1
+  - MSB has place value $-2^{31}$ (for a 32-bit int)
+
+  e.g. `-3` as an 8-bit int:
+  ```
+  3  =  0000 0011
+  ~3  =  1111 1100   (flip)
+  -3  =  1111 1101   (+1)
+  ```
+
+---
+
+### Bitwise Operators
+
+| Operator | Java | Example | Result |
+|----------|------|---------|--------|
+| AND | `a & b` | `5 & 3` | $0101_2 \land 0011_2 = 0001_2 = 1$ |
+| OR | `a \| b` | `5 \| 3` | $0101_2 \lor 0011_2 = 0111_2 = 7$ |
+| XOR | `a ^ b` | `5 ^ 3` | $0101_2 \oplus 0011_2 = 0110_2 = 6$ |
+| NOT | `~a` | `~5` | $\lnot 0101_2 = 1010_2 = 10$ |
+| Left shift | `a << n` | `1 << 3` | $0001_2 \ll 3 = 1000_2 = 8$ |
+| Right shift (signed) | `a >> n` | `-8 >> 1` | $1000_2 \gg 1 = 1100 = -4$ |
+| Right shift (unsigned) | `a >>> n` | `-8 >>> 1` | $1000_2 \ggg 1 = 0100 = 4$ |
+
+---
+layout: two-cols-header
+---
+
+### Bit Masks
+
+> Bitmask = integer used to select, set, clear, or toggle specific bits via bitwise operators
+
+::left::
+
+Example: value = `1010`, mask = `0011` (targets lower 2 bits)
+
+| Pattern | Java | Result |
+|---------|------|--------|
+| Select masked bits | `value & mask` | `0010` |
+| Set masked bits | `value \| mask` | `1011` |
+| Clear masked bits | `value & ~mask` | `1000` |
+| Toggle masked bits | `value ^ mask` | `1001` |
+
+::right::
+
+Common masks:
+- `1 << i` (single bit i)
+- `(1 << i) - 1` (lower i bits)
+- `0xFF` (lower 8 bits)
+- `0xFFFF` (lower 16 bits)
+
+**Classic problems:** bit arrays (sort phone numbers), enumerate all subsets of $n$ items (iterate over all $n$-bit strings)
+
+---
+layout: section
+---
+
+## Math
+
+---
+layout: two-cols-header
+---
+
+### Arithmetic Sums
+
+::left::
+
+**Sum $1 + 2 + \ldots + n$**
+
+$$\frac{n(n+1)}{2}$$
+
+Why useful: nested loops where inner runs $i$ times → body runs $\frac{n(n+1)}{2}$ times → $O(n^2)$
+
+::right::
+
+**Sum $1 + 2 + 4 + \ldots + 2^n$**
+
+$$2^{n+1} - 1$$
+
+Why useful: counting nodes in a complete binary tree of height $h$ → $2^{h+1} - 1$ nodes → $O(2^h)$
+
+---
+layout: two-cols-header
+---
+
+### Counting
+
+::left::
+
+**Permutations** — arranging $k$ items from $n$ unique items (order matters):
+
+$$\frac{n!}{(n-k)!}$$
+
+Special case ($k = n$): $n!$ arrangements
+
+::right::
+
+**Combinations** — selecting $k$ items from $n$ unique items (order doesn't matter):
+
+$$\binom{n}{k} = \frac{n!}{k!(n-k)!}$$
+
+---
+
+### Exponents & Logarithms
+
+<div class="grid grid-cols-2 gap-4">
+<div>
+
+**Exponents** (key rules, $a,b \neq 0$):
+
+$$a^m \cdot a^n = a^{m+n} \quad (a^m)^n = a^{mn}$$
+$$\frac{a^m}{a^n} = a^{m-n} \quad a^{1/n} = \sqrt[n]{a}$$
+
+A set of $n$ items has $2^n$ subsets; $2^{10} \approx 10^3$
+
+</div>
+<div>
+
+**Logarithms** ($\log$ = $\log_2$ in CS):
+
+$$\log(xy) = \log x + \log y \quad \log(x^k) = k\log x$$
+
+- $\log_2 n$ = number of times you can halve $n$
+- $\log_2 n$ = number of bits to represent $n$
+
+| $n$ | $\log_2 n$ |
+|-----|-----------|
+| $2^{10} \approx 10^3$ | $10$ |
+| $2^{20} \approx 10^6$ | $20$ |
+| $2^{30} \approx 10^9$ | $30$ |
+
+</div>
+</div>
+
+---
+
+## Data Structures Summary
 
 
 ```mermaid
