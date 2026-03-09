@@ -10,7 +10,7 @@ drawings:
   syncAll: false
 ---
 
-#  Graphs
+#  Tries
 
 ---
 
@@ -243,10 +243,13 @@ boolean find(Node root, String word) {
     return cur.isEnd;
 }
 ```
+<v-clicks>
 
 - `find("car")` → reaches `r`, `isEnd = true` ✓
 - `find("ca")` → reaches `a`, `isEnd = false` ✗
 - `find("card")` → `r` has no child `d` → `false` ✗
+
+</v-clicks>
 
 ::right::
 
