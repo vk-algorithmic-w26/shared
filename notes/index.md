@@ -11,6 +11,5 @@
 - [Tries](./tries-slidev.pptx)
 - [Bits](./bits-slidev.pptx)
 - [Useful Math](./math-slidev.pptx)
-- Miscellaneous Topics (Union-find)
-- Advanced Topics (graph-algos, balanced trees, hash collisions)
+- [Summary](./summary-slidev.pptx)
 
