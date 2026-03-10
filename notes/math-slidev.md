@@ -107,7 +107,7 @@ How many ways of arranging $n$ unique items?
 
 How many ways of arranging $k$ items from $n$ unique items?
 
-- $n$ slots
+- $k$ slots
 - First slot can be filled $n$ ways
   - Then second slot can be filled $(n-1)$ ways
     - And so on until the kth slot

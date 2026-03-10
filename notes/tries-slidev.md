@@ -276,13 +276,13 @@ boolean delete(Node node, String word, int d) {
     if (d == word.length()) {
         if (!node.isEnd) return false;
         node.isEnd = false;
-        return isEmpty(node);
+        return isLeaf(node);
     }
     int i = word.charAt(d) - 'a';
     if (!delete(node.children[i], word, d + 1))
         return false;
     node.children[i] = null;
-    return !node.isEnd && isEmpty(node);
+    return !node.isEnd && isLeaf(node);
 }
 ```
 
