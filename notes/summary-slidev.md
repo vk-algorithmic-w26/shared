@@ -37,7 +37,7 @@ layout: section
 <div>
 
 **Company's Goal**
-- Hire the best candidate
+> Hire the best candidate
 - Based on experience, data, and recommendations across interviewers
 - Errs toward *false negatives* (letting good candidates go) over false positives
 
@@ -45,7 +45,7 @@ layout: section
 <div>
 
 **Interviewer's Goal**
-- Assess core competencies:
+> Assess core competencies
   1. Communication
   2. Problem-solving
   3. Data structures & algorithms
@@ -56,6 +56,7 @@ layout: section
 <div>
 
 **Your Goal**
+> Give them good data
 - *Think aloud* — share your thought process
 - *Manage time* — cover all competencies
 - *Progress not perfection* — offer reasonable solutions, improve iteratively
@@ -85,7 +86,7 @@ layout: section
 layout: section
 ---
 
-## Big O Notation
+## Big O
 
 ---
 
@@ -181,6 +182,21 @@ layout: section
 > Linked lists are better for **space efficiency** and **consistent** (non-amortized) performance
 
 ---
+
+```mermaid
+graph
+  subgraph Lists
+    DynamicArray
+    CircularArray
+    SinglyLinkedList
+    DoublyLinkedList
+  end
+
+  Node
+  SinglyLinkedList --> Node
+  DoublyLinkedList --> Node
+```
+---
 layout: section
 ---
 
@@ -195,6 +211,33 @@ layout: section
 | **LIFO Stack** | Last in, first out | Dynamic array or Singly-linked (head only) | $O(1)$ | $O(1)$ |
 | **FIFO Queue** | First in, first out | Circular array or Singly-linked (head + tail) | $O(1)$ | $O(1)$ |
 | **Priority Queue** | Min/max first out | Heap-ordered complete binary tree | $O(\lg n)$ | $O(\lg n)$ |
+
+---
+
+```mermaid
+graph
+  subgraph Lists
+    DynamicArray
+    CircularArray
+    SinglyLinkedList
+    DoublyLinkedList
+  end
+
+  subgraph Queues
+    LIFO
+    FIFO
+    PQ
+  end
+
+  Node
+  SinglyLinkedList --> Node
+  DoublyLinkedList --> Node
+  LIFO --> DynamicArray
+  LIFO --> SinglyLinkedList
+  FIFO --> CircularArray
+  FIFO --> DoublyLinkedList
+  PQ --> DynamicArray
+```
 
 ---
 
@@ -262,6 +305,41 @@ layout: section
 | Ordered iteration | ✗ | ✓ |
 
 **Classic problems:** two sum, contains duplicate, anagrams (frequency counting)
+
+---
+
+```mermaid
+graph
+  subgraph Lists
+    DynamicArray
+    CircularArray
+    SinglyLinkedList
+    DoublyLinkedList
+  end
+
+  subgraph Queues
+    LIFO
+    FIFO
+    PQ
+  end
+
+  subgraph SetsOrMaps[Sets/Maps]
+    HashSet
+    TreeSet
+  end
+
+  Node
+  SinglyLinkedList --> Node
+  DoublyLinkedList --> Node
+  LIFO --> DynamicArray
+  LIFO --> SinglyLinkedList
+  FIFO --> CircularArray
+  FIFO --> DoublyLinkedList
+  PQ --> DynamicArray
+  HashSet --> DynamicArray
+  HashSet --> SinglyLinkedList
+  TreeSet --> Node
+```
 
 ---
 layout: section
@@ -431,6 +509,43 @@ boolean delete(Node node, String word, int d) {
 **Classic problems:** auto-complete, spell-checker, find valid words in a letter grid
 
 ---
+
+```mermaid
+graph
+  subgraph Lists
+    DynamicArray
+    CircularArray
+    SinglyLinkedList
+    DoublyLinkedList
+  end
+
+  subgraph Queues
+    LIFO
+    FIFO
+    PQ
+  end
+
+  subgraph SetsOrMaps[Sets/Maps]
+    HashSet
+    TreeSet
+    Trie
+  end
+
+  Node
+  SinglyLinkedList --> Node
+  DoublyLinkedList --> Node
+  LIFO --> DynamicArray
+  LIFO --> SinglyLinkedList
+  FIFO --> CircularArray
+  FIFO --> DoublyLinkedList
+  PQ --> DynamicArray
+  HashSet --> DynamicArray
+  HashSet --> SinglyLinkedList
+  TreeSet --> Node
+  Trie --> Node
+```
+
+---
 layout: section
 ---
 
@@ -537,6 +652,44 @@ layout: section
 | Clone a graph | BFS + HashMap (node → clone) |
 
 </Transform>
+
+---
+
+```mermaid
+graph
+  subgraph Lists
+    DynamicArray
+    CircularArray
+    SinglyLinkedList
+    DoublyLinkedList
+  end
+
+  subgraph Queues
+    LIFO
+    FIFO
+    PQ
+  end
+
+  subgraph SetsOrMaps[Sets/Maps]
+    HashSet
+    TreeSet
+    Trie
+  end
+
+  Node
+  SinglyLinkedList --> Node
+  DoublyLinkedList --> Node
+  LIFO --> DynamicArray
+  LIFO --> SinglyLinkedList
+  FIFO --> CircularArray
+  FIFO --> DoublyLinkedList
+  PQ --> DynamicArray
+  HashSet --> DynamicArray
+  HashSet --> SinglyLinkedList
+  TreeSet --> Node
+  Graph --> SetsOrMaps
+  Trie --> Node
+```
 
 ---
 layout: section
